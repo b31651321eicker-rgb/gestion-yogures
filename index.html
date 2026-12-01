@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#122620">
+  <title>Gestión de Yogures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: 'rgb(var(--c-bg) / <alpha-value>)',
+            surface: 'rgb(var(--c-surface) / <alpha-value>)',
+            surface2: 'rgb(var(--c-surface2) / <alpha-value>)',
+            line: 'rgb(var(--c-line) / <alpha-value>)',
+            ink: 'rgb(var(--c-ink) / <alpha-value>)',
+            ink2: 'rgb(var(--c-ink2) / <alpha-value>)',
+            primary: 'rgb(var(--c-primary) / <alpha-value>)',
+            primary2: 'rgb(var(--c-primary2) / <alpha-value>)',
+            accent: 'rgb(var(--c-accent) / <alpha-value>)',
+            onprimary: 'rgb(var(--c-on-primary) / <alpha-value>)',
+            danger: 'rgb(var(--c-danger) / <alpha-value>)',
+            warn: 'rgb(var(--c-warn) / <alpha-value>)'
+          },
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --c-bg: 238 242 236;
+      --c-surface: 251 252 249;
+      --c-surface2: 227 234 224;
+      --c-line: 203 214 200;
+      --c-ink: 54 65 61;
+      --c-ink2: 93 109 102;
+      --c-primary: 36 107 86;
+      --c-primary2: 111 140 105;
+      --c-accent: 111 140 105;
+      --c-on-primary: 255 255 255;
+      --c-danger: 190 40 40;
+      --c-warn: 170 95 15;
+    }
+
+    .dark {
+      --c-bg: 18 38 32;
+      --c-surface: 26 51 41;
+      --c-surface2: 10 10 10;
+      --c-line: 47 82 71;
+      --c-ink: 231 240 234;
+      --c-ink2: 147 173 162;
+      --c-primary: 209 224 91;
+      --c-primary2: 130 201 71;
+      --c-accent: 36 107 86;
+      --c-on-primary: 18 38 32;
+      --c-danger: 248 113 113;
+      --c-warn: 251 191 36;
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      background: rgb(var(--c-bg));
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card {
+      background: rgb(var(--c-surface));
+      border: 1px solid rgb(var(--c-line));
+      border-radius: 1rem;
+    }
+
+    .inp {
+      width: 100%;
+      background: rgb(var(--c-bg));
+      border: 1px solid rgb(var(--c-line));
+      border-radius: .75rem;
+      padding: .65rem .8rem;
+      font-size: .875rem;
+      color: rgb(var(--c-ink));
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+      appearance: none;
+    }
+
+    .inp:focus {
+      border-color: rgb(var(--c-primary)/.65);
+      box-shadow: 0 0 0 3px rgb(var(--c-primary)/.15);
+    }
+
+    .inp::placeholder {
+      color: rgb(var(--c-ink2)/.7);
+    }
+
+    select.inp {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23888' stroke-width='2'><path d='M4 6l4 4 4-4'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right .7rem center;
+      padding-right: 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      border-radius: .75rem;
+      padding: .65rem 1rem;
+      font-size: .875rem;
+      font-weight: 500;
+      transition: all .15s;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(.98);
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background: rgb(var(--c-primary));
+      color: rgb(var(--c-on-primary));
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgb(var(--c-ink));
+      border-color: rgb(var(--c-line));
+    }
+
+    .btn-ghost:hover {
+      background: rgb(var(--c-line)/.25);
+    }
+
+    .btn-soft {
+      background: rgb(var(--c-primary)/.13);
+      color: rgb(var(--c-primary));
+    }
+
+    .btn-soft:hover {
+      background: rgb(var(--c-primary)/.2);
+    }
+
+    .btn-danger {
+      background: rgb(var(--c-danger)/.12);
+      color: rgb(var(--c-danger));
+    }
+
+    .btn-danger:hover {
+      background: rgb(var(--c-danger)/.2);
+    }
+
+    .btn-wa {
+      background: rgb(37 211 102 / .15);
+      color: rgb(37 211 102);
+    }
+
+    .btn-wa:hover {
+      background: rgb(37 211 102 / .25);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .7rem;
+      font-weight: 600;
+      padding: .2rem .55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: rgb(var(--c-primary2)/.16);
+      color: rgb(var(--c-primary2));
+    }
+
+    .badge-warn {
+      background: rgb(var(--c-warn)/.16);
+      color: rgb(var(--c-warn));
+    }
+
+    .badge-danger {
+      background: rgb(var(--c-danger)/.16);
+      color: rgb(var(--c-danger));
+    }
+
+    .badge-mute {
+      background: rgb(var(--c-line)/.4);
+      color: rgb(var(--c-ink2));
+    }
+
+    .seg {
+      display: flex;
+      background: rgb(var(--c-bg));
+      border: 1px solid rgb(var(--c-line));
+      border-radius: .75rem;
+      padding: .22rem;
+      gap: .22rem;
+    }
+
+    .seg button {
+      flex: 1;
+      padding: .5rem .6rem;
+      border-radius: .55rem;
+      font-size: .8rem;
+      font-weight: 500;
+      color: rgb(var(--c-ink2));
+      transition: .15s;
+    }
+
+    .seg button.on {
+      background: rgb(var(--c-primary));
+      color: rgb(var(--c-on-primary));
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    #modal-root:empty {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fade .18s ease-out;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(4px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .toast {
+      animation: toastIn .25s ease-out;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(.97)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans">
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root"
+    class="fixed z-[100] bottom-24 md:bottom-6 right-4 left-4 md:left-auto md:w-80 space-y-2 pointer-events-none"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script type="module">
+    /* =========================================================================
+       1. CONFIGURACIÓN DE FIREBASE
+       ========================================================================= */
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB4gTsmAWFD7StznDEz3L9bVIwpJmRyYRA",
+      authDomain: "yogures-47725.firebaseapp.com",
+      projectId: "yogures-47725",
+      storageBucket: "yogures-47725.firebasestorage.app",
+      messagingSenderId: "283620593478",
+      appId: "1:283620593478:web:f3300dae3e89c473d5df47"
+    };
+
+    const LOCAL_MODE = FIREBASE_CONFIG.apiKey.startsWith('TU_');
+    const LOCAL_KEY = 'yogures_data_v1';
+    const THEME_KEY = 'yogures_theme';
+
+    const DEFAULT_CONFIG = {
+      businessName: 'Mi Negocio de Yogures',
+      priceBs: 1000,
+      priceUsd: 1,
+      exchangeRate: 1000,
+      lowStock: 5,
+      pagoMovil: { cedula: '', banco: '', telefono: '' }
+    };
+
+    /* =========================================================================
+       2. UTILIDADES
+       ========================================================================= */
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const nowISO = () => new Date().toISOString();
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const sum = (arr, fn) => arr.reduce((a, x) => a + (Number(fn(x)) || 0), 0);
+
+    const pad = n => String(n).padStart(2, '0');
+    const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+    const isoToLocalDate = iso => {
+      if (!iso) return null;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return String(iso);
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    };
+    const localHour = iso => {
+      if (!iso) return null;
+      const d = new Date(iso);
+      return isNaN(d.getTime()) ? null : d.getHours();
+    };
+    const addDaysISO = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+    const fmtDate = iso => { if (!iso) return '-'; const [y, m, d] = String(iso).slice(0, 10).split('-'); return `${d}/${m}/${y}`; };
+    const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
+
+    const nfBs = new Intl.NumberFormat('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const nfUsd = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtBs = n => nfBs.format(Number(n) || 0) + ' Bs';
+    const fmtUsd = n => '$' + nfUsd.format(Number(n) || 0);
+    const fmtNum = n => new Intl.NumberFormat('es-VE').format(Number(n) || 0);
+
+    function cssv(name, alpha = 1) {
+      const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      const [r, g, b] = raw.split(/\s+/);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function toast(msg, type = 'ok') {
+      const colors = {
+        ok: 'border-primary/40 text-ink',
+        error: 'border-danger/50 text-danger',
+        warn: 'border-warn/50 text-warn'
+      };
+      const el = document.createElement('div');
+      el.className = `toast pointer-events-auto card px-4 py-3 text-sm shadow-lg ${colors[type] || colors.ok}`;
+      el.textContent = msg;
+      $('#toast-root').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 320); }, 3200);
+    }
+
+    function getSaleItems(s) {
+      if (Array.isArray(s.items) && s.items.length) return s.items;
+      if (s.flavorId || s.flavorName) {
+        return [{ flavorId: s.flavorId || '', flavorName: s.flavorName || 'Yogur', qty: Number(s.qty) || 0 }];
+      }
+      return [];
+    }
+
+    function formatSaleSummary(s) {
+      const items = getSaleItems(s);
+      if (!items.length) return `${s.qty || 0}x Yogur`;
+      if (items.length === 1) return `${items[0].qty}x ${items[0].flavorName}`;
+      return items.map(i => `${i.qty}x ${i.flavorName}`).join(', ');
+    }
+
+    /* =========================================================================
+       3. ESTADO GLOBAL
+       ========================================================================= */
+    const DEFAULT_SALE_DRAFT = () => ({
+      customerName: '',
+      customerPhone: '',
+      phoneAutofilled: false,
+      method: 'pago_movil',
+      reference: '',
+      pasteText: '',
+      dueDate: '',
+    });
+
+    const state = {
+      authReady: false,
+      user: null,
+      route: 'inicio',
+      config: { ...DEFAULT_CONFIG },
+      flavors: [],
+      sales: [],
+      purchases: [],
+      period: 'day',
+      saleType: 'contado',
+      saleRows: [],
+      saleDraft: DEFAULT_SALE_DRAFT(),
+      debtsFilter: 'pendiente'
+    };
+    let charts = {};
+    let unsubs = [];
+    let salesVersion = 0;
+    let customerCache = { version: -1, list: [] };
+    const bumpSalesVersion = () => { salesVersion++; };
+    /* saleDraft persiste al navegar entre vistas para permitir consultas rápidas
+       de inventario o deudas sin perder una venta a medio escribir. */
+    let draftRevision = 0;
+    const touchDraft = () => { draftRevision++; };
+
+    function ensureSaleRows() {
+      const avail = state.flavors.filter(f => f.units > 0);
+      if (!avail.length) {
+        state.saleRows = [];
+        return;
+      }
+      state.saleRows = state.saleRows.filter(r => avail.some(f => f.id === r.flavorId));
+      if (!state.saleRows.length) {
+        state.saleRows = [{ flavorId: avail[0].id, qty: 1 }];
+      }
+    }
+
+    function formHasData() {
+      const d = state.saleDraft || {};
+      if (String(d.customerName || '').trim()) return true;
+      if (String(d.customerPhone || '').trim()) return true;
+      if (String(d.pasteText || '').trim()) return true;
+      if (String(d.reference || '').trim()) return true;
+      if (state.saleRows.length > 1) return true;
+      if (state.saleRows[0] && state.saleRows[0].qty > 1) return true;
+      return false;
+    }
+
+    /* =========================================================================
+       4. CAPA DE DATOS
+       ========================================================================= */
+    let FB = { auth: null, db: null, m: null };
+
+    async function initFirebase() {
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js')
+      ]);
+      const app = appMod.initializeApp(FIREBASE_CONFIG);
+      FB.m = { ...authMod, ...fsMod };
+      FB.auth = authMod.getAuth(app);
+      FB.db = fsMod.initializeFirestore(app, {
+        localCache: fsMod.persistentLocalCache({ tabManager: fsMod.persistentMultipleTabManager() })
+      });
+
+      authMod.onAuthStateChanged(FB.auth, user => {
+        state.authReady = true;
+        state.user = user;
+        if (user) startListeners();
+        else { stopListeners(); resetState(); }
+        render();
+      });
+    }
+
+    function resetState() {
+      state.config = { ...DEFAULT_CONFIG };
+      state.flavors = []; state.sales = []; state.purchases = [];
+      state.saleRows = [];
+      state.saleDraft = DEFAULT_SALE_DRAFT();
+      bumpSalesVersion();
+    }
+
+    function stopListeners() {
+      unsubs.forEach(fn => { try { fn(); } catch (e) { } });
+      unsubs = [];
+    }
+
+    function normalizeConfig(data) {
+      return {
+        ...DEFAULT_CONFIG,
+        ...data,
+        pagoMovil: { ...DEFAULT_CONFIG.pagoMovil, ...(data?.pagoMovil || {}) }
+      };
+    }
+
+    function startListeners() {
+      const { db, m } = FB;
+      const onErr = e => { console.error(e); toast('Error de conexión con Firestore', 'error'); };
+
+      unsubs.push(m.onSnapshot(m.doc(db, 'config', 'main'), snap => {
+        if (!snap.exists()) {
+          m.setDoc(m.doc(db, 'config', 'main'), DEFAULT_CONFIG).catch(() => { });
+          state.config = { ...DEFAULT_CONFIG };
+        } else {
+          state.config = normalizeConfig(snap.data());
+        }
+        scheduleRender();
+      }, onErr));
+
+      unsubs.push(m.onSnapshot(m.collection(db, 'flavors'), snap => {
+        state.flavors = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => String(a.name).localeCompare(String(b.name), 'es'));
+        scheduleRender();
+      }, onErr));
+
+      unsubs.push(m.onSnapshot(m.collection(db, 'sales'), snap => {
+        state.sales = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        bumpSalesVersion();
+        scheduleRender();
+      }, onErr));
+
+      unsubs.push(m.onSnapshot(m.collection(db, 'purchases'), snap => {
+        state.purchases = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        scheduleRender();
+      }, onErr));
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        const data = raw ? JSON.parse(raw) : null;
+        state.config = normalizeConfig(data?.config || {});
+        state.flavors = data?.flavors || [];
+        state.sales = data?.sales || [];
+        state.purchases = data?.purchases || [];
+        bumpSalesVersion();
+        state.flavors.sort((a, b) => String(a.name).localeCompare(String(b.name), 'es'));
+      } catch (e) {
+        console.error(e);
+        resetState();
+      }
+    }
+    function saveLocal() {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify({
+        version: 1,
+        savedAt: nowISO(),
+        config: state.config,
+        flavors: state.flavors,
+        sales: state.sales,
+        purchases: state.purchases
+      }));
+    }
+
+    const API = {
+      async saveConfig(patch) {
+        if (LOCAL_MODE) {
+          state.config = normalizeConfig({ ...state.config, ...patch });
+          saveLocal(); scheduleRender();
+        } else {
+          await FB.m.setDoc(FB.m.doc(FB.db, 'config', 'main'), patch, { merge: true });
+        }
+      },
+
+      async addFlavor(name) {
+        const clean = String(name || '').trim();
+        if (!clean) throw new Error('Escribe un nombre de sabor');
+        if (state.flavors.some(f => f.name.toLowerCase() === clean.toLowerCase()))
+          throw new Error('Ese sabor ya existe');
+        const id = uid();
+        const body = { name: clean, units: 0, createdAt: nowISO() };
+        if (LOCAL_MODE) {
+          state.flavors.push({ id, ...body });
+          state.flavors.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+          saveLocal(); scheduleRender();
+        } else {
+          await FB.m.setDoc(FB.m.doc(FB.db, 'flavors', id), body);
+        }
+      },
+
+      async updateFlavor(id, patch) {
+        if (LOCAL_MODE) {
+          const f = state.flavors.find(x => x.id === id);
+          if (f) Object.assign(f, patch);
+          state.flavors.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+          saveLocal(); scheduleRender();
+        } else {
+          await FB.m.updateDoc(FB.m.doc(FB.db, 'flavors', id), patch);
+        }
+      },
+
+      async deleteFlavor(id) {
+        if (LOCAL_MODE) {
+          state.flavors = state.flavors.filter(f => f.id !== id);
+          saveLocal(); scheduleRender();
+        } else {
+          await FB.m.deleteDoc(FB.m.doc(FB.db, 'flavors', id));
+        }
+      },
+
+      async addSale(sale) {
+        const { id, ...body } = sale;
+        const items = getSaleItems(sale);
+        const qtyByFlavor = new Map();
+        for (const it of items) {
+          qtyByFlavor.set(it.flavorId, (qtyByFlavor.get(it.flavorId) || 0) + it.qty);
+        }
+
+        if (LOCAL_MODE) {
+          for (const [fid, q] of qtyByFlavor.entries()) {
+            const f = state.flavors.find(x => x.id === fid);
+            if (f) f.units = Math.max(0, f.units - q);
+          }
+          state.sales.push({ id, ...body });
+          state.saleRows = [];
+          state.saleDraft = DEFAULT_SALE_DRAFT();
+          bumpSalesVersion();
+          saveLocal(); scheduleRender();
+        } else {
+          const batch = FB.m.writeBatch(FB.db);
+          batch.set(FB.m.doc(FB.db, 'sales', id), body);
+          for (const [fid, q] of qtyByFlavor.entries()) {
+            if (state.flavors.some(x => x.id === fid)) {
+              batch.update(FB.m.doc(FB.db, 'flavors', fid), { units: FB.m.increment(-q) });
+            }
+          }
+          const revAtSubmit = draftRevision;
+          await batch.commit();
+          if (draftRevision === revAtSubmit) {
+            state.saleRows = [];
+            state.saleDraft = DEFAULT_SALE_DRAFT();
+            scheduleRender();
+          }
+        }
+      },
+
+      async deleteSale(id) {
+        const sale = state.sales.find(s => s.id === id);
+        if (!sale) return;
+        const items = getSaleItems(sale);
+        const qtyByFlavor = new Map();
+        for (const it of items) {
+          if (it.flavorId && it.qty > 0) {
+            qtyByFlavor.set(it.flavorId, (qtyByFlavor.get(it.flavorId) || 0) + it.qty);
+          }
+        }
+
+        if (LOCAL_MODE) {
+          for (const [fid, q] of qtyByFlavor.entries()) {
+            const f = state.flavors.find(x => x.id === fid);
+            if (f) f.units += q;
+          }
+          state.sales = state.sales.filter(s => s.id !== id);
+          bumpSalesVersion();
+          saveLocal(); scheduleRender();
+        } else {
+          const batch = FB.m.writeBatch(FB.db);
+          batch.delete(FB.m.doc(FB.db, 'sales', id));
+          for (const [fid, q] of qtyByFlavor.entries()) {
+            if (state.flavors.some(x => x.id === fid)) {
+              batch.update(FB.m.doc(FB.db, 'flavors', fid), { units: FB.m.increment(q) });
+            }
+          }
+          await batch.commit();
+        }
+      },
+
+      async settleSale(id, { method, reference }) {
+        const patch = { status: 'pagado', paidAt: nowISO(), paidMethod: method, paidReference: reference || '' };
+        if (LOCAL_MODE) {
+          const s = state.sales.find(x => x.id === id);
+          if (s) Object.assign(s, patch);
+          bumpSalesVersion();
+          saveLocal(); scheduleRender();
+        } else {
+          await FB.m.updateDoc(FB.m.doc(FB.db, 'sales', id), patch);
+        }
+      },
+
+      async addPurchase(purchase, newFlavor) {
+        const { id, ...body } = purchase;
+        const existingDetails = [...body.details];
+        const allDetails = [...existingDetails];
+        const hasNew = !!(newFlavor && newFlavor.name.trim() && newFlavor.qty > 0);
+
+        if (hasNew) {
+          const cleanName = newFlavor.name.trim();
+          if (state.flavors.some(f => f.name.toLowerCase() === cleanName.toLowerCase())) {
+            throw new Error(`El sabor "${cleanName}" ya existe. Asigna sus unidades en la lista superior.`);
+          }
+        }
+
+        if (LOCAL_MODE) {
+          existingDetails.forEach(d => {
+            const f = state.flavors.find(x => x.id === d.flavorId);
+            if (f) f.units += d.qty;
+          });
+          if (hasNew) {
+            const nf = { id: uid(), name: newFlavor.name.trim(), units: newFlavor.qty, createdAt: nowISO() };
+            state.flavors.push(nf);
+            allDetails.push({ flavorId: nf.id, flavorName: nf.name, qty: newFlavor.qty });
+          }
+          state.flavors.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+          state.purchases.push({ id, ...body, details: allDetails });
+          saveLocal(); scheduleRender();
+        } else {
+          const batch = FB.m.writeBatch(FB.db);
+          existingDetails.forEach(d => {
+            if (state.flavors.some(x => x.id === d.flavorId)) {
+              batch.update(FB.m.doc(FB.db, 'flavors', d.flavorId), { units: FB.m.increment(d.qty) });
+            }
+          });
+          if (hasNew) {
+            const ref = FB.m.doc(FB.m.collection(FB.db, 'flavors'));
+            batch.set(ref, { name: newFlavor.name.trim(), units: newFlavor.qty, createdAt: nowISO() });
+            allDetails.push({ flavorId: ref.id, flavorName: newFlavor.name.trim(), qty: newFlavor.qty });
+          }
+          batch.set(FB.m.doc(FB.db, 'purchases', id), { ...body, details: allDetails });
+          await batch.commit();
+        }
+      },
+
+      async deletePurchase(id) {
+        const purchase = state.purchases.find(p => p.id === id);
+        if (!purchase) return;
+        const details = Array.isArray(purchase.details) ? purchase.details : [];
+
+        if (LOCAL_MODE) {
+          details.forEach(d => {
+            const f = state.flavors.find(x => x.id === d.flavorId);
+            if (f) f.units = Math.max(0, f.units - (Number(d.qty) || 0));
+          });
+          state.purchases = state.purchases.filter(p => p.id !== id);
+          saveLocal(); scheduleRender();
+        } else {
+          const batch = FB.m.writeBatch(FB.db);
+          batch.delete(FB.m.doc(FB.db, 'purchases', id));
+          details.forEach(d => {
+            const f = state.flavors.find(x => x.id === d.flavorId);
+            if (f && d.qty > 0) {
+              const dec = Math.min(f.units, Number(d.qty) || 0);
+              if (dec > 0) {
+                batch.update(FB.m.doc(FB.db, 'flavors', d.flavorId), { units: FB.m.increment(-dec) });
+              }
+            }
+          });
+          await batch.commit();
+        }
+      },
+
+      async importAll(data) {
+        if (LOCAL_MODE) {
+          state.config = normalizeConfig(data.config || {});
+          state.flavors = data.flavors || [];
+          state.sales = data.sales || [];
+          state.purchases = data.purchases || [];
+          state.saleRows = [];
+          state.saleDraft = DEFAULT_SALE_DRAFT();
+          bumpSalesVersion();
+          state.flavors.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+          saveLocal(); scheduleRender();
+          return;
+        }
+        const { db, m } = FB;
+        for (const col of ['flavors', 'sales', 'purchases']) {
+          const snap = await m.getDocs(m.collection(db, col));
+          let batch = m.writeBatch(db), n = 0;
+          for (const d of snap.docs) {
+            batch.delete(d.ref); n++;
+            if (n >= 400) { await batch.commit(); batch = m.writeBatch(db); n = 0; }
+          }
+          if (n) await batch.commit();
+        }
+        await m.setDoc(m.doc(db, 'config', 'main'), normalizeConfig(data.config || {}));
+        for (const col of ['flavors', 'sales', 'purchases']) {
+          const items = data[col] || [];
+          let batch = m.writeBatch(db), n = 0;
+          for (const it of items) {
+            const { id, ...body } = it;
+            batch.set(m.doc(db, col, id || uid()), body); n++;
+            if (n >= 400) { await batch.commit(); batch = m.writeBatch(db); n = 0; }
+          }
+          if (n) await batch.commit();
+        }
+        state.saleRows = [];
+        state.saleDraft = DEFAULT_SALE_DRAFT();
+        scheduleRender();
+      },
+
+      async clearAll() {
+        if (LOCAL_MODE) {
+          state.flavors = []; state.sales = []; state.purchases = []; state.saleRows = []; state.saleDraft = DEFAULT_SALE_DRAFT();
+          bumpSalesVersion();
+          saveLocal(); scheduleRender();
+          return;
+        }
+        const { db, m } = FB;
+        for (const col of ['flavors', 'sales', 'purchases']) {
+          const snap = await m.getDocs(m.collection(db, col));
+          let batch = m.writeBatch(db), n = 0;
+          for (const d of snap.docs) {
+            batch.delete(d.ref); n++;
+            if (n >= 400) { await batch.commit(); batch = m.writeBatch(db); n = 0; }
+          }
+          if (n) await batch.commit();
+        }
+        state.saleRows = [];
+        state.saleDraft = DEFAULT_SALE_DRAFT();
+        scheduleRender();
+      }
+    };
+
+    /* =========================================================================
+       5. NEGOCIO / CÁLCULOS
+       ========================================================================= */
+    function periodRange(period) {
+      const end = todayISO();
+      const days = period === 'day' ? 1 : period === 'week' ? 7 : 30;
+      return { start: addDaysISO(end, -(days - 1)), end, days };
+    }
+    const inRange = (dateStr, r) => !!dateStr && dateStr >= r.start && dateStr <= r.end;
+
+    function saleIncomeDate(s) {
+      return s.status === 'pagado' && s.paidAt ? isoToLocalDate(s.paidAt) : null;
+    }
+
+    function getKnownCustomers() {
+      if (customerCache.version === salesVersion) return customerCache.list;
+      const byKey = new Map();
+      const ordered = [...state.sales].sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+      for (const s of ordered) {
+        const name = String(s.customerName || '').trim();
+        if (!name) continue;
+        const key = name.toLowerCase();
+        const prev = byKey.get(key);
+        const phone = String(s.customerPhone || '').trim() || prev?.phone || '';
+        byKey.set(key, {
+          name,
+          phone,
+          count: (prev?.count || 0) + 1,
+          lastAt: s.createdAt || ''
+        });
+      }
+      const list = [...byKey.values()].sort((a, b) => b.count - a.count || String(b.lastAt).localeCompare(String(a.lastAt)));
+      customerCache = { version: salesVersion, list };
+      return list;
+    }
+
+    const BS_METHODS = new Set(['pago_movil', 'efectivo_bs']);
+
+    function reportData() {
+      const range = periodRange(state.period);
+      const salesIn = state.sales.filter(s => inRange(s.date, range));
+      const collected = state.sales.filter(s => s.status === 'pagado' && inRange(saleIncomeDate(s), range));
+      const purchasesIn = state.purchases.filter(p => inRange(p.date, range));
+      const pending = state.sales.filter(s => s.status === 'pendiente');
+
+      const totalSales = sum(salesIn, s => s.amountUsd);
+      const totalCollected = sum(collected, s => s.amountUsd);
+      const totalPurchases = sum(purchasesIn, p => p.amountUsd);
+      const pendingTotal = sum(pending, s => s.amountUsd);
+      const profit = totalCollected - totalPurchases;
+
+      const labels = [], incomeSeries = [], expenseSeries = [];
+      if (state.period === 'day') {
+        const incomeByHour = new Array(24).fill(0);
+        const expenseByHour = new Array(24).fill(0);
+        const activeHours = [];
+
+        collected.forEach(s => {
+          const h = localHour(s.paidAt) ?? localHour(s.createdAt) ?? 12;
+          incomeByHour[h] += Number(s.amountUsd) || 0;
+          activeHours.push(h);
+        });
+        purchasesIn.forEach(p => {
+          const sameDayCreated = isoToLocalDate(p.createdAt) === range.end;
+          const h = sameDayCreated ? (localHour(p.createdAt) ?? 8) : 8;
+          expenseByHour[h] += Number(p.amountUsd) || 0;
+          activeHours.push(h);
+        });
+
+        const startH = activeHours.length ? Math.min(8, ...activeHours) : 8;
+        const endH = activeHours.length ? Math.max(20, ...activeHours) : 20;
+        for (let h = startH; h <= endH; h++) {
+          labels.push(`${pad(h)}:00`);
+          incomeSeries.push(incomeByHour[h]);
+          expenseSeries.push(expenseByHour[h]);
+        }
+      } else {
+        for (let i = 0; i < range.days; i++) {
+          const d = addDaysISO(range.start, i);
+          labels.push(d.slice(8, 10) + '/' + d.slice(5, 7));
+          incomeSeries.push(sum(collected.filter(s => saleIncomeDate(s) === d), s => s.amountUsd));
+          expenseSeries.push(sum(purchasesIn.filter(p => p.date === d), p => p.amountUsd));
+        }
+      }
+
+      const methods = {};
+      const cashByMethod = {
+        pago_movil: { count: 0, bs: 0, usd: 0 },
+        efectivo_bs: { count: 0, bs: 0, usd: 0 },
+        efectivo_usd: { count: 0, bs: 0, usd: 0 },
+        binance: { count: 0, bs: 0, usd: 0 }
+      };
+      let collectedRealBs = 0;
+      let collectedRealUsd = 0;
+
+      collected.forEach(s => {
+        const k = s.paidMethod || s.paymentMethod || 'otro';
+        const usd = Number(s.amountUsd) || 0;
+        const bs = Number(s.amountBs) || 0;
+        methods[k] = (methods[k] || 0) + usd;
+        if (!cashByMethod[k]) cashByMethod[k] = { count: 0, bs: 0, usd: 0 };
+        cashByMethod[k].count += 1;
+        cashByMethod[k].bs += bs;
+        cashByMethod[k].usd += usd;
+        if (BS_METHODS.has(k)) collectedRealBs += bs;
+        else collectedRealUsd += usd;
+      });
+
+      const purchasesRealBs = sum(purchasesIn.filter(p => p.currency === 'Bs'), p => p.amount);
+      const purchasesRealUsd = sum(purchasesIn.filter(p => p.currency === 'USD'), p => p.amount);
+
+      const byFlavor = {};
+      salesIn.forEach(s => {
+        getSaleItems(s).forEach(it => {
+          byFlavor[it.flavorName] = (byFlavor[it.flavorName] || 0) + (Number(it.qty) || 0);
+        });
+      });
+
+      return {
+        range, salesIn, collected, purchasesIn, pending,
+        totalSales, totalCollected, totalPurchases, pendingTotal, profit,
+        labels, incomeSeries, expenseSeries, methods, byFlavor,
+        cashByMethod, collectedRealBs, collectedRealUsd, purchasesRealBs, purchasesRealUsd
+      };
+    }
+
+    const METHOD_LABEL = {
+      pago_movil: 'Pago Móvil',
+      efectivo_bs: 'Efectivo Bs',
+      efectivo_usd: 'Efectivo USD',
+      binance: 'Binance',
+      otro: 'Otro'
+    };
+    const methodLabel = m => METHOD_LABEL[m] || m || '-';
+
+    function waLink(s) {
+      const pm = state.config.pagoMovil || {};
+      const items = getSaleItems(s);
+      const productText = items.length > 1
+        ? `*${s.qty} yogures* (${items.map(i => `${i.qty}x ${i.flavorName}`).join(', ')})`
+        : `*${s.qty} yogur(es)* sabor *${items[0]?.flavorName || s.flavorName || ''}*`;
+
+      const msg =
+        `Hola ${s.customerName || ''} 👋
+
+Le recuerdo su pago pendiente de ${productText}.
+
+💰 Monto: ${fmtBs(s.amountBs)} (${fmtUsd(s.amountUsd)})
+📅 Fecha límite: ${fmtDate(s.dueDate)}
+
+Datos para Pago Móvil:
+🏦 Banco: ${pm.banco || '-'}
+🪪 Cédula: ${pm.cedula || '-'}
+📱 Teléfono: ${pm.telefono || '-'}
+
+¡Gracias!`;
+      return `https://wa.me/${normalizePhone(s.customerPhone)}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function normalizePhone(p) {
+      let d = String(p || '').replace(/\D/g, '');
+      if (!d) return '';
+      if (d.startsWith('0')) d = '58' + d.slice(1);
+      else if (!d.startsWith('58') && d.length <= 10) d = '58' + d;
+      return d;
+    }
+
+    function normalizeNum(str) {
+      let s = String(str).replace(/[^\d.,]/g, '');
+      const lastDot = s.lastIndexOf('.'), lastCom = s.lastIndexOf(',');
+      if (lastDot > -1 && lastCom > -1) {
+        if (lastDot > lastCom) s = s.replace(/,/g, '');
+        else s = s.replace(/\./g, '').replace(',', '.');
+      } else if (lastCom > -1) {
+        const dec = s.length - lastCom - 1;
+        s = dec <= 2 ? s.replace(',', '.') : s.replace(/,/g, '');
+      } else if (lastDot > -1) {
+        const count = (s.match(/\./g) || []).length;
+        const dec = s.length - lastDot - 1;
+        if (count > 1 || (dec === 3 && s.length > 4)) s = s.replace(/\./g, '');
+      }
+      const n = parseFloat(s);
+      return isNaN(n) ? null : n;
+    }
+
+    function parsePagoMovil(text) {
+      const t = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!t) return { amount: null, ref: null };
+      let amount = null, ref = null;
+
+      const amtRe = [
+        /(?:monto|importe|total)\s*[:\-]?\s*(?:bs\.?s?\.?|ves)?\s*([\d.,]+)/i,
+        /\b([\d]{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*(?:bs\.?s?\.?|ves)\b/i,
+        /\b(?:bs\.?s?\.?|ves)\s*[:\-]?\s*([\d]{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\b/i
+      ];
+      for (const re of amtRe) {
+        const m = t.match(re);
+        if (m) {
+          const raw = m[1];
+          if (/^0\d{2,}/.test(raw) || /^584\d{9}$/.test(raw)) continue;
+          const val = normalizeNum(raw);
+          if (val && val > 0) { amount = val; break; }
+        }
+      }
+
+      const refRe = [
+        /ref(?:erencia)?\.?\s*(?:n[°º]?\.?)?\s*[:\-#]?\s*(\d{4,14})/i,
+        /(?:nro|n[uú]mero|operaci[oó]n|comprobante|secuencia|recibo)\s*[:\-#]?\s*(\d{4,14})/i
+      ];
+      for (const re of refRe) {
+        const m = t.match(re);
+        if (m) { ref = m[1]; break; }
+      }
+      if (!ref) {
+        const candidates = [...t.matchAll(/\b(\d{6,12})\b/g)].map(m => m[1])
+          .filter(n => !/^(?:04|584)\d{9}$/.test(n));
+        if (candidates.length) ref = candidates[candidates.length - 1];
+      }
+      return { amount, ref };
+    }
+
+    function renderParseBadge(amount, expectedBs) {
+      if (!amount) return '';
+      if (expectedBs > 0 && Math.abs(expectedBs - amount) > 1) {
+        return `<span class="badge badge-warn">Detectado: ${fmtBs(amount)} · Esperado: ${fmtBs(expectedBs)}</span>`;
+      }
+      return `<span class="badge badge-ok">Monto coincide: ${fmtBs(amount)}</span>`;
+    }
+
+    /* =========================================================================
+       6. RENDER
+       ========================================================================= */
+    const NAV = [
+      { r: 'inicio', icon: 'layout-dashboard', label: 'Inicio' },
+      { r: 'ventas', icon: 'shopping-cart', label: 'Ventas' },
+      { r: 'inventario', icon: 'package', label: 'Stock' },
+      { r: 'compras', icon: 'truck', label: 'Compras' },
+      { r: 'deudas', icon: 'wallet', label: 'Deudas' },
+      { r: 'reportes', icon: 'bar-chart-3', label: 'Reportes' },
+      { r: 'ajustes', icon: 'settings', label: 'Ajustes' }
+    ];
+
+    const isDark = () => document.documentElement.classList.contains('dark');
+
+    let renderQueued = false;
+    function scheduleRender() {
+      if (renderQueued) return;
+      renderQueued = true;
+      requestAnimationFrame(() => { renderQueued = false; render(); });
+    }
+
+    function destroyCharts() {
+      Object.values(charts).forEach(c => { try { c.destroy(); } catch (e) { } });
+      charts = {};
+    }
+
+    function render() {
+      destroyCharts();
+      const app = $('#app');
+
+      if (!state.authReady) {
+        app.innerHTML = `<div class="min-h-screen grid place-items-center bg-bg"><div class="text-ink2 text-sm animate-pulse">Cargando...</div></div>`;
+        return;
+      }
+
+      if (!state.user && !LOCAL_MODE) {
+        app.innerHTML = loginView();
+        afterRender();
+        return;
+      }
+
+      app.innerHTML = shellView();
+      $('#view').innerHTML = routeView();
+      afterRender();
+    }
+
+    function afterRender() {
+      if (window.lucide) lucide.createIcons();
+      updateSaleTotal();
+      togglePaymentBlocks();
+      updateDistSummary();
+      if (state.route === 'reportes') initCharts();
+    }
+
+    function routeView() {
+      switch (state.route) {
+        case 'ventas': return salesView();
+        case 'inventario': return inventoryView();
+        case 'compras': return purchasesView();
+        case 'deudas': return debtsView();
+        case 'reportes': return reportsView();
+        case 'ajustes': return settingsView();
+        default: return dashboardView();
+      }
+    }
+
+    function loginView() {
+      return `
+  <div class="min-h-screen flex items-center justify-center p-6 bg-bg">
+    <div class="w-full max-w-sm">
+      <div class="text-center mb-8">
+        <div class="w-14 h-14 rounded-2xl bg-primary text-onprimary grid place-items-center mx-auto mb-4">
+          <i data-lucide="milk" class="w-7 h-7"></i>
+        </div>
+        <h1 class="text-xl font-semibold text-ink">${esc(state.config.businessName)}</h1>
+        <p class="text-sm text-ink2 mt-1">Sistema de gestión</p>
+      </div>
+      <form data-form="login" class="card p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-ink2 mb-1.5">Correo electrónico</label>
+          <input class="inp" type="email" name="email" required autocomplete="username" placeholder="correo@ejemplo.com">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-ink2 mb-1.5">Contraseña</label>
+          <input class="inp" type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary w-full" type="submit">
+          <i data-lucide="log-in" class="w-4 h-4"></i> Entrar
+        </button>
+        <p id="login-error" class="text-xs text-danger min-h-[1rem]"></p>
+      </form>
+      <p class="text-center text-[11px] text-ink2 mt-6">Acceso privado · Solo usuarios autorizados</p>
+    </div>
+  </div>`;
+    }
+
+    function shellView() {
+      const r = state.route;
+      const navDesktop = NAV.map(n => `
+    <button data-action="nav" data-route="${n.r}"
+      class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition
+             ${r === n.r ? 'bg-primary/15 text-primary font-medium' : 'text-ink2 hover:bg-line/30 hover:text-ink'}">
+      <i data-lucide="${n.icon}" class="w-4 h-4"></i><span>${n.label}</span>
+    </button>`).join('');
+
+      const navMobile = NAV.map(n => `
+    <button data-action="nav" data-route="${n.r}"
+      class="flex-1 min-w-[3.4rem] flex flex-col items-center gap-1 py-2 transition
+             ${r === n.r ? 'text-primary' : 'text-ink2'}">
+      <i data-lucide="${n.icon}" class="w-5 h-5"></i>
+      <span class="text-[10px] leading-none">${n.label}</span>
+    </button>`).join('');
+
+      return `
+  <div class="min-h-screen bg-bg text-ink">
+    <aside class="hidden md:flex fixed inset-y-0 left-0 w-64 flex-col bg-surface2 border-r border-line z-40">
+      <div class="px-5 py-6 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-primary text-onprimary grid place-items-center shrink-0">
+          <i data-lucide="milk" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="font-semibold truncate text-sm">${esc(state.config.businessName)}</p>
+          <p class="text-[11px] text-ink2">Gestión de yogures</p>
+        </div>
+      </div>
+      <nav class="flex-1 px-3 space-y-1 overflow-y-auto">${navDesktop}</nav>
+      <div class="p-3 border-t border-line space-y-1">
+        <button data-action="theme" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-ink2 hover:bg-line/30 hover:text-ink">
+          <i data-lucide="${isDark() ? 'sun' : 'moon'}" class="w-4 h-4"></i>
+          <span>${isDark() ? 'Modo claro' : 'Modo oscuro'}</span>
+        </button>
+        ${LOCAL_MODE ? `
+          <div class="px-3 py-2 text-[11px] text-warn">Modo local (sin Firebase)</div>
+        ` : `
+          <button data-action="logout" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-ink2 hover:bg-line/30 hover:text-ink">
+            <i data-lucide="log-out" class="w-4 h-4"></i><span>Cerrar sesión</span>
+          </button>`}
+      </div>
+    </aside>
+
+    <header class="md:hidden sticky top-0 z-40 flex items-center justify-between px-4 h-14 bg-surface2/95 backdrop-blur border-b border-line">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-primary text-onprimary grid place-items-center shrink-0">
+          <i data-lucide="milk" class="w-4 h-4"></i>
+        </div>
+        <span class="font-semibold text-sm truncate">${esc(state.config.businessName)}</span>
+      </div>
+      <div class="flex items-center gap-1">
+        <button data-action="theme" class="w-9 h-9 grid place-items-center rounded-lg text-ink2 hover:bg-line/30">
+          <i data-lucide="${isDark() ? 'sun' : 'moon'}" class="w-4 h-4"></i>
+        </button>
+        ${LOCAL_MODE ? '' : `
+          <button data-action="logout" class="w-9 h-9 grid place-items-center rounded-lg text-ink2 hover:bg-line/30">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>`}
+      </div>
+    </header>
+
+    <main class="md:pl-64">
+      <div id="view" class="max-w-5xl mx-auto px-4 py-5 pb-28 md:pb-10"></div>
+    </main>
+
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface2/95 backdrop-blur border-t border-line pb-[env(safe-area-inset-bottom)]">
+      <div class="flex overflow-x-auto no-scrollbar">${navMobile}</div>
+    </nav>
+  </div>`;
+    }
+
+    function dashboardView() {
+      const cfg = state.config;
+      const today = todayISO();
+      const pending = state.sales.filter(s => s.status === 'pendiente');
+      const pendingUsd = sum(pending, s => s.amountUsd);
+      const salesToday = state.sales.filter(s => s.date === today);
+      const collectedToday = state.sales.filter(s => s.status === 'pagado' && saleIncomeDate(s) === today);
+      const totalUnits = sum(state.flavors, f => f.units);
+      const lowStock = state.flavors.filter(f => f.units <= (cfg.lowStock ?? 5));
+      const upcoming = [...pending].sort((a, b) => String(a.dueDate || '').localeCompare(String(b.dueDate || ''))).slice(0, 4);
+
+      const kpi = (icon, label, value, sub, tone = '') => `
+    <div class="card p-4">
+      <div class="flex items-center gap-2 text-ink2 mb-2">
+        <i data-lucide="${icon}" class="w-4 h-4"></i>
+        <span class="text-[11px] font-medium uppercase tracking-wide">${label}</span>
+      </div>
+      <p class="text-xl font-semibold ${tone}">${value}</p>
+      <p class="text-[11px] text-ink2 mt-0.5">${sub}</p>
+    </div>`;
+
+      const quick = (route, icon, label, primary) => `
+    <button data-action="nav" data-route="${route}"
+      class="card p-3 flex flex-col items-center gap-2 hover:bg-line/20 transition ${primary ? 'border-primary/40' : ''}">
+      <span class="w-9 h-9 rounded-xl grid place-items-center ${primary ? 'bg-primary text-onprimary' : 'bg-primary/12 text-primary'}">
+        <i data-lucide="${icon}" class="w-4 h-4"></i>
+      </span>
+      <span class="text-[11px] font-medium text-center leading-tight">${label}</span>
+    </button>`;
+
+      return `
+  <div class="space-y-5 fade-in">
+    <div class="flex items-end justify-between">
+      <div>
+        <h1 class="text-xl font-semibold">Resumen diario</h1>
+        <p class="text-sm text-ink2">${new Date().toLocaleDateString('es-VE', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+      </div>
+      <span class="badge ${pending.length ? 'badge-warn' : 'badge-ok'}">
+        ${pending.length} por cobrar
+      </span>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      ${kpi('wallet', 'Por cobrar', fmtUsd(pendingUsd), `${pending.length} deudas activas`, 'text-warn')}
+      ${kpi('trending-up', 'Ventas hoy', fmtUsd(sum(salesToday, s => s.amountUsd)), `${salesToday.length} ventas registradas`)}
+      ${kpi('banknote', 'Cobrado hoy', fmtUsd(sum(collectedToday, s => s.amountUsd)), `${collectedToday.length} pagos recibidos`, 'text-primary')}
+      ${kpi('package', 'Inventario', `${fmtNum(totalUnits)} u.`, `${state.flavors.length} sabores`)}
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold text-ink2 mb-2">Accesos rápidos</h2>
+      <div class="grid grid-cols-4 gap-2">
+        ${quick('ventas', 'plus', 'Nueva venta', true)}
+        ${quick('compras', 'truck', 'Compra', false)}
+        ${quick('deudas', 'hand-coins', 'Cobrar', false)}
+        ${quick('reportes', 'bar-chart-3', 'Reportes', false)}
+      </div>
+    </div>
+
+    ${lowStock.length ? `
+    <div class="card p-4 border-warn/40">
+      <div class="flex items-center gap-2 mb-3 text-warn">
+        <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+        <h2 class="text-sm font-semibold">Stock bajo o agotado</h2>
+      </div>
+      <div class="space-y-2">
+        ${lowStock.map(f => `
+          <div class="flex items-center justify-between text-sm">
+            <span>${esc(f.name)}</span>
+            <span class="badge ${f.units === 0 ? 'badge-danger' : 'badge-warn'}">${f.units} u.</span>
+          </div>`).join('')}
+      </div>
+      <button data-action="nav" data-route="compras" class="btn btn-soft w-full mt-3 text-xs">
+        <i data-lucide="truck" class="w-3.5 h-3.5"></i> Registrar compra al proveedor
+      </button>
+    </div>` : ''}
+
+    <div class="card p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold">Próximos vencimientos</h2>
+        <button data-action="nav" data-route="deudas" class="text-xs text-primary font-medium">Ver todas</button>
+      </div>
+      ${upcoming.length ? `
+        <div class="space-y-2.5">
+          ${upcoming.map(s => {
+        const days = s.dueDate ? daysBetween(today, s.dueDate) : 0;
+        const badge = days < 0 ? `<span class="badge badge-danger">Vencida ${Math.abs(days)}d</span>`
+          : days === 0 ? `<span class="badge badge-warn">Vence hoy</span>`
+            : `<span class="badge badge-mute">En ${days}d</span>`;
+        return `
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-medium truncate">${esc(s.customerName || 'Cliente')}</p>
+                <p class="text-[11px] text-ink2 truncate">${esc(formatSaleSummary(s))} · ${fmtDate(s.dueDate)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-sm font-semibold">${fmtUsd(s.amountUsd)}</p>
+                ${badge}
+              </div>
+            </div>`;
+      }).join('')}
+        </div>` : `
+        <p class="text-sm text-ink2">No hay deudas pendientes.</p>`}
+    </div>
+  </div>`;
+    }
+
+    function renderSaleRowsHTML() {
+      const flavors = state.flavors;
+      return state.saleRows.map((row, idx) => `
+    <div class="flex items-center gap-2">
+      <select class="inp flex-1 min-w-0" data-sale-row-flavor="${idx}" required>
+        ${flavors.map(f => `
+          <option value="${f.id}" ${f.units === 0 ? 'disabled' : ''} ${f.id === row.flavorId ? 'selected' : ''}>
+            ${esc(f.name)} (${f.units} u.)
+          </option>`).join('')}
+      </select>
+      <input class="inp w-20 text-center shrink-0" type="number" min="1" step="1" value="${row.qty}"
+             data-sale-row-qty="${idx}" inputmode="numeric" required>
+      ${state.saleRows.length > 1 ? `
+        <button type="button" data-action="sale-row-remove" data-index="${idx}"
+          class="w-9 h-9 grid place-items-center rounded-xl text-danger hover:bg-danger/15 shrink-0" title="Quitar sabor">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>` : ''}
+    </div>`).join('');
+    }
+
+    function salesView() {
+      const flavors = state.flavors;
+      const availFlavors = flavors.filter(f => f.units > 0);
+      const isCredit = state.saleType === 'credito';
+      const dueDefault = addDaysISO(todayISO(), 7);
+      const customers = getKnownCustomers();
+      const topCustomers = customers.slice(0, 6);
+      const draft = state.saleDraft || DEFAULT_SALE_DRAFT();
+      const dueValue = draft.dueDate || dueDefault;
+      ensureSaleRows();
+
+      const recent = [...state.sales].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 12);
+
+      const recentCard = `
+    <div class="card p-4">
+      <h2 class="text-sm font-semibold mb-3">Últimas ventas</h2>
+      ${recent.length ? `
+      <div class="space-y-2.5">
+        ${recent.map(s => `
+          <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-line/60 last:border-0 last:pb-0">
+            <div class="min-w-0">
+              <p class="text-sm font-medium truncate">${esc(s.customerName || 'Cliente')} · ${esc(formatSaleSummary(s))}</p>
+              <p class="text-[11px] text-ink2">
+                ${fmtDate(s.date)} · ${s.type === 'credito' ? 'Crédito' : methodLabel(s.paymentMethod)}${s.reference ? ` · Ref ${esc(s.reference)}` : ''}
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="text-right">
+                <p class="text-sm font-semibold">${fmtUsd(s.amountUsd)}</p>
+                <span class="badge ${s.status === 'pagado' ? 'badge-ok' : 'badge-warn'}">${s.status === 'pagado' ? 'Pagado' : 'Pendiente'}</span>
+              </div>
+              <div class="flex items-center gap-0.5">
+                <button data-action="sale-duplicate" data-id="${s.id}"
+                  class="w-8 h-8 grid place-items-center rounded-lg text-ink2 hover:text-primary hover:bg-primary/10" title="Repetir pedido">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+                <button data-action="sale-delete" data-id="${s.id}"
+                  class="w-8 h-8 grid place-items-center rounded-lg text-ink2 hover:text-danger hover:bg-danger/10" title="Anular venta">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>` : `<p class="text-sm text-ink2">Todavía no hay ventas registradas.</p>`}
+    </div>`;
+
+      if (!flavors.length || !availFlavors.length) {
+        const noFlavors = !flavors.length;
+        return `
+    <div class="space-y-5 fade-in">
+      <h1 class="text-xl font-semibold">Ventas</h1>
+      <div class="grid gap-4 lg:grid-cols-2">
+        <div class="card p-8 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-primary/12 text-primary grid place-items-center mx-auto mb-3">
+            <i data-lucide="${noFlavors ? 'package-plus' : 'package-x'}" class="w-6 h-6"></i>
+          </div>
+          <p class="font-medium mb-1">${noFlavors ? 'Aún no hay sabores' : 'Inventario agotado'}</p>
+          <p class="text-sm text-ink2 mb-4">
+            ${noFlavors
+            ? 'Crea al menos un sabor en el inventario o registra una compra al proveedor para empezar.'
+            : 'Todos los sabores tienen 0 unidades disponibles. Registra una compra al proveedor para reponer existencias.'}
+          </p>
+          <div class="flex gap-2 justify-center">
+            <button data-action="nav" data-route="compras" class="btn btn-primary">Registrar compra</button>
+            <button data-action="nav" data-route="inventario" class="btn btn-ghost">Ir al inventario</button>
+          </div>
+        </div>
+        ${recentCard}
+      </div>
+    </div>`;
+      }
+
+      return `
+  <div class="space-y-5 fade-in">
+    <div class="flex items-center justify-between gap-2">
+      <h1 class="text-xl font-semibold">Registrar venta</h1>
+      <button type="button" data-action="sale-clear" class="btn btn-ghost text-xs px-3 py-1.5" title="Vaciar formulario de venta">
+        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Limpiar
+      </button>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div class="card p-4">
+        <div class="seg mb-4">
+          <button data-action="sale-type" data-value="contado" class="${!isCredit ? 'on' : ''}">Contado</button>
+          <button data-action="sale-type" data-value="credito" class="${isCredit ? 'on' : ''}">Crédito</button>
+        </div>
+
+        <form data-form="sale" class="space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-medium text-ink2">Sabores y cantidades</label>
+              <button type="button" data-action="sale-row-add" class="text-xs font-medium text-primary hover:underline flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Otro sabor
+              </button>
+            </div>
+            <div id="sale-rows-container" class="space-y-2">${renderSaleRowsHTML()}</div>
+            <p id="sale-stock-warn" class="text-xs text-danger mt-1.5 min-h-[1rem]"></p>
+          </div>
+
+          <div class="rounded-xl bg-primary/8 border border-primary/25 p-3">
+            <p class="text-[11px] text-ink2 mb-0.5">Total a cobrar</p>
+            <div id="sale-total" class="text-ink"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">
+              Nombre del cliente ${isCredit ? '' : '<span class="text-ink2/70">(opcional)</span>'}
+            </label>
+            <input class="inp" type="text" name="customerName" id="sale-customer-name" list="customers-list" autocomplete="off" value="${esc(draft.customerName)}" placeholder="Ej: María Pérez" ${isCredit ? 'required' : ''}>
+            <datalist id="customers-list">
+              ${customers.map(c => `<option value="${esc(c.name)}">${c.phone ? esc(c.phone) : ''}</option>`).join('')}
+            </datalist>
+            ${topCustomers.length ? `
+            <div class="flex items-center gap-1.5 mt-2 overflow-x-auto no-scrollbar pb-0.5">
+              <span class="text-[10px] text-ink2 shrink-0">Frecuentes:</span>
+              ${topCustomers.map(c => `
+                <button type="button" data-action="pick-customer" data-name="${esc(c.name)}" data-phone="${esc(c.phone)}"
+                  class="px-2.5 py-1 rounded-full text-[11px] bg-bg border border-line text-ink hover:border-primary/60 hover:text-primary transition shrink-0">
+                  ${esc(c.name)}
+                </button>`).join('')}
+            </div>` : ''}
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">
+              Teléfono ${isCredit ? '(para WhatsApp)' : '<span class="text-ink2/70">(opcional)</span>'}
+            </label>
+            <input class="inp" type="tel" name="customerPhone" id="sale-customer-phone" value="${esc(draft.customerPhone)}" placeholder="04141234567" ${isCredit ? 'required' : ''}>
+            <p id="sale-customer-hint" class="text-[11px] text-primary mt-1 empty:hidden"></p>
+          </div>
+
+          ${isCredit ? `
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Fecha límite de pago</label>
+            <input class="inp" type="date" name="dueDate" value="${esc(dueValue)}" min="${todayISO()}" required>
+            <p class="text-[11px] text-ink2 mt-1">Plazo sugerido de 7 días calendario.</p>
+          </div>
+          ` : `
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Método de pago</label>
+            <select class="inp" name="method" id="sale-method">
+              <option value="pago_movil" ${draft.method === 'pago_movil' ? 'selected' : ''}>Pago Móvil (Bs)</option>
+              <option value="efectivo_bs" ${draft.method === 'efectivo_bs' ? 'selected' : ''}>Efectivo en bolívares</option>
+              <option value="efectivo_usd" ${draft.method === 'efectivo_usd' ? 'selected' : ''}>Efectivo en dólares</option>
+              <option value="binance" ${draft.method === 'binance' ? 'selected' : ''}>Binance (USDT)</option>
+            </select>
+          </div>
+
+          <div id="pm-paste-wrap">
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Pegado rápido de comprobante</label>
+            <textarea class="inp" id="sale-paste" rows="2" placeholder="Pega aquí la notificación bancaria de Pago Móvil...">${esc(draft.pasteText)}</textarea>
+            <div id="sale-parse-info" class="mt-1.5 min-h-[1.25rem]"></div>
+          </div>
+
+          <div id="pm-ref-wrap">
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Referencia <span class="text-ink2/70">(opcional)</span></label>
+            <input class="inp" type="text" name="reference" id="sale-reference" value="${esc(draft.reference)}" placeholder="N° de referencia">
+          </div>
+          `}
+
+          <button class="btn btn-primary w-full" type="submit">
+            <i data-lucide="${isCredit ? 'calendar-clock' : 'check'}" class="w-4 h-4"></i>
+            ${isCredit ? 'Registrar crédito' : 'Registrar venta'}
+          </button>
+        </form>
+      </div>
+
+      ${recentCard}
+    </div>
+  </div>`;
+    }
+
+    function getSaleTotals() {
+      const cfg = state.config;
+      const qtyByFlavor = new Map();
+      let totalQty = 0;
+      let stockError = '';
+
+      for (const row of state.saleRows) {
+        const q = parseInt(row.qty, 10) || 0;
+        if (q < 1) {
+          stockError = 'Todas las cantidades deben ser al menos 1.';
+        }
+        totalQty += Math.max(0, q);
+        qtyByFlavor.set(row.flavorId, (qtyByFlavor.get(row.flavorId) || 0) + Math.max(0, q));
+      }
+
+      for (const [fid, q] of qtyByFlavor.entries()) {
+        const f = state.flavors.find(x => x.id === fid);
+        if (!f) {
+          stockError = 'Selecciona un sabor válido.';
+          break;
+        }
+        if (q > f.units) {
+          stockError = `Stock insuficiente de ${f.name}: solicitas ${q} u. y quedan ${f.units} u.`;
+          break;
+        }
+      }
+
+      return {
+        totalQty,
+        bs: totalQty * Number(cfg.priceBs || 0),
+        usd: totalQty * Number(cfg.priceUsd || 0),
+        stockError
+      };
+    }
+
+    function updateSaleTotal() {
+      const out = $('#sale-total');
+      if (!out) return;
+      const { totalQty, bs, usd, stockError } = getSaleTotals();
+      out.innerHTML = `<span class="text-lg font-semibold">${fmtBs(bs)}</span>
+                   <span class="text-sm text-ink2"> ≈ ${fmtUsd(usd)} (${totalQty} u.)</span>`;
+
+      const warnEl = $('#sale-stock-warn');
+      if (warnEl) warnEl.textContent = stockError;
+
+      const btn = $('form[data-form="sale"] button[type="submit"]');
+      if (btn) btn.disabled = !!stockError || totalQty < 1;
+
+      const pasteEl = $('#sale-paste');
+      if (pasteEl && pasteEl.value.trim()) {
+        const { amount } = parsePagoMovil(pasteEl.value);
+        const info = $('#sale-parse-info');
+        if (info) info.innerHTML = renderParseBadge(amount, bs);
+      }
+    }
+
+    function syncCustomerPhone(nameVal, force = false) {
+      const phoneEl = $('#sale-customer-phone');
+      const hintEl = $('#sale-customer-hint');
+      if (!phoneEl) return;
+      const clean = String(nameVal || '').trim().toLowerCase();
+      if (!clean) {
+        if (state.saleDraft.phoneAutofilled) {
+          phoneEl.value = '';
+          state.saleDraft.customerPhone = '';
+          state.saleDraft.phoneAutofilled = false;
+        }
+        if (hintEl) hintEl.textContent = '';
+        return;
+      }
+      const match = getKnownCustomers().find(c => c.name.toLowerCase() === clean);
+      if (match && match.phone) {
+        const canFill = force || !phoneEl.value.trim() || state.saleDraft.phoneAutofilled;
+        if (canFill) {
+          phoneEl.value = match.phone;
+          state.saleDraft.customerPhone = match.phone;
+          state.saleDraft.phoneAutofilled = true;
+          if (hintEl) hintEl.textContent = 'Teléfono completado desde el historial de clientes.';
+        }
+      } else if (state.saleDraft.phoneAutofilled) {
+        phoneEl.value = '';
+        state.saleDraft.customerPhone = '';
+        state.saleDraft.phoneAutofilled = false;
+        if (hintEl) hintEl.textContent = '';
+      }
+    }
+
+    function togglePaymentBlocks() {
+      const saleMethod = $('#sale-method');
+      if (saleMethod) {
+        const m = saleMethod.value;
+        const pasteWrap = $('#pm-paste-wrap');
+        const refWrap = $('#pm-ref-wrap');
+        if (pasteWrap) pasteWrap.classList.toggle('hidden', m !== 'pago_movil');
+        if (refWrap) refWrap.classList.toggle('hidden', m !== 'pago_movil' && m !== 'binance');
+      }
+      const settleMethod = $('#settle-method');
+      if (settleMethod) {
+        const m = settleMethod.value;
+        const pasteWrap = $('#settle-paste-wrap');
+        const refWrap = $('#settle-ref-wrap');
+        if (pasteWrap) pasteWrap.classList.toggle('hidden', m !== 'pago_movil');
+        if (refWrap) refWrap.classList.toggle('hidden', m !== 'pago_movil' && m !== 'binance');
+      }
+    }
+
+    function inventoryView() {
+      const cfg = state.config;
+      const totalUnits = sum(state.flavors, f => f.units);
+      const totalValue = totalUnits * Number(cfg.priceUsd || 0);
+      const low = cfg.lowStock ?? 5;
+
+      return `
+  <div class="space-y-5 fade-in">
+    <div class="flex items-center justify-between">
+      <h1 class="text-xl font-semibold">Inventario</h1>
+      <button data-action="flavor-new" class="btn btn-primary text-xs">
+        <i data-lucide="plus" class="w-4 h-4"></i> Nuevo sabor
+      </button>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3">
+      <div class="card p-3">
+        <p class="text-[11px] text-ink2 uppercase tracking-wide">Sabores</p>
+        <p class="text-lg font-semibold">${state.flavors.length}</p>
+      </div>
+      <div class="card p-3">
+        <p class="text-[11px] text-ink2 uppercase tracking-wide">Unidades</p>
+        <p class="text-lg font-semibold">${fmtNum(totalUnits)}</p>
+      </div>
+      <div class="card p-3">
+        <p class="text-[11px] text-ink2 uppercase tracking-wide">Valor</p>
+        <p class="text-lg font-semibold">${fmtUsd(totalValue)}</p>
+      </div>
+    </div>
+
+    ${state.flavors.length ? `
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      ${state.flavors.map(f => {
+        const status = f.units === 0
+          ? `<span class="badge badge-danger">Agotado</span>`
+          : f.units <= low
+            ? `<span class="badge badge-warn">Stock bajo</span>`
+            : `<span class="badge badge-ok">Disponible</span>`;
+        return `
+        <div class="card p-4">
+          <div class="flex items-start justify-between gap-2 mb-1">
+            <h3 class="font-medium text-sm leading-tight truncate">${esc(f.name)}</h3>
+            <button data-action="flavor-edit" data-id="${f.id}" class="text-ink2 hover:text-primary shrink-0">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <p class="text-2xl font-semibold leading-none mb-1">${fmtNum(f.units)}</p>
+          <p class="text-[11px] text-ink2 mb-2">unidades</p>
+          ${status}
+        </div>`;
+      }).join('')}
+    </div>` : `
+    <div class="card p-8 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-primary/12 text-primary grid place-items-center mx-auto mb-3">
+        <i data-lucide="package-plus" class="w-6 h-6"></i>
+      </div>
+      <p class="font-medium mb-1">Sin sabores registrados</p>
+      <p class="text-sm text-ink2 mb-4">Añade tu primer sabor o registra una compra al proveedor.</p>
+      <button data-action="flavor-new" class="btn btn-primary">Añadir sabor</button>
+    </div>`}
+
+    <div class="card p-4 text-[11px] text-ink2 leading-relaxed">
+      <p><strong class="text-ink">Umbral de stock bajo:</strong> ${low} unidades.
+      <button data-action="nav" data-route="ajustes" class="text-primary font-medium">Cambiar en ajustes</button></p>
+    </div>
+  </div>`;
+    }
+
+    function purchasesView() {
+      const list = [...state.purchases].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+      return `
+  <div class="space-y-5 fade-in">
+    <h1 class="text-xl font-semibold">Compras al proveedor</h1>
+
+    <div class="card p-4">
+      <form data-form="purchase" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Fecha</label>
+            <input class="inp" type="date" name="date" value="${todayISO()}" required>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Moneda</label>
+            <select class="inp" name="currency" id="purchase-currency">
+              <option value="Bs">Bolívares (Bs)</option>
+              <option value="USD">Dólares (USD)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-ink2 mb-1.5">Monto total pagado</label>
+          <input class="inp" type="number" name="amount" id="purchase-amount" step="0.01" min="0" inputmode="decimal" placeholder="0,00" required>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-ink2 mb-1.5">Nota (opcional)</label>
+          <input class="inp" type="text" name="note" placeholder="Ej: Lote semanal, proveedor X">
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-ink2 mb-2">Reparto de unidades por sabor</label>
+          <div class="space-y-2">
+            ${state.flavors.length ? state.flavors.map(f => `
+              <div class="flex items-center gap-3">
+                <span class="flex-1 text-sm truncate">${esc(f.name)}</span>
+                <input class="inp w-20 text-center" type="number" min="0" step="1" value="0"
+                       data-dist="${f.id}" data-dist-name="${esc(f.name)}" inputmode="numeric">
+              </div>`).join('') : `<p class="text-xs text-ink2">No hay sabores creados todavía.</p>`}
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-line">
+            <p class="text-xs font-medium text-ink2 mb-2">Sabor nuevo en este lote (opcional)</p>
+            <div class="flex gap-2">
+              <input class="inp flex-1" type="text" id="new-flavor-name" placeholder="Nombre del sabor">
+              <input class="inp w-20 text-center" type="number" id="new-flavor-qty" min="0" step="1" value="0" inputmode="numeric" placeholder="0">
+            </div>
+          </div>
+        </div>
+
+        <div id="dist-summary" class="rounded-xl bg-primary/8 border border-primary/25 p-3 text-sm"></div>
+
+        <button class="btn btn-primary w-full" type="submit">
+          <i data-lucide="package-check" class="w-4 h-4"></i> Guardar compra y sumar stock
+        </button>
+      </form>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold text-ink2 mb-2">Historial de compras</h2>
+      ${list.length ? `
+      <div class="space-y-2">
+        ${list.map(p => `
+          <div class="card p-4">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-sm font-medium">${fmtDate(p.date)}</p>
+                <p class="text-[11px] text-ink2 truncate">
+                  ${(p.details || []).map(d => `${d.qty}x ${d.flavorName}`).join(' · ') || 'Sin detalle'}
+                </p>
+                ${p.note ? `<p class="text-[11px] text-ink2 italic mt-0.5">${esc(p.note)}</p>` : ''}
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="text-right">
+                  <p class="text-sm font-semibold">${fmtUsd(p.amountUsd)}</p>
+                  <p class="text-[11px] text-ink2">${fmtBs(p.amountBs)}</p>
+                </div>
+                <button data-action="purchase-delete" data-id="${p.id}"
+                  class="w-8 h-8 grid place-items-center rounded-lg text-ink2 hover:text-danger hover:bg-danger/10" title="Anular compra">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>` : `<p class="text-sm text-ink2">Sin compras registradas.</p>`}
+    </div>
+  </div>`;
+    }
+
+    function updateDistSummary() {
+      const box = $('#dist-summary');
+      if (!box) return;
+      const cfg = state.config;
+      let units = 0;
+      $$('[data-dist]').forEach(i => { units += Math.max(0, parseInt(i.value || '0', 10) || 0); });
+      const nfName = ($('#new-flavor-name')?.value || '').trim();
+      const nfQty = nfName ? Math.max(0, parseInt($('#new-flavor-qty')?.value || '0', 10) || 0) : 0;
+      units += nfQty;
+      const amount = parseFloat($('#purchase-amount')?.value || '0') || 0;
+      const currency = $('#purchase-currency')?.value || 'Bs';
+      const amountUsd = currency === 'USD' ? amount : (amount / (Number(cfg.exchangeRate) || 1));
+      const perUnit = units > 0 ? amountUsd / units : 0;
+      box.innerHTML = `
+    <div class="flex justify-between"><span class="text-ink2">Unidades recibidas</span><span class="font-semibold">${fmtNum(units)}</span></div>
+    <div class="flex justify-between"><span class="text-ink2">Costo total</span><span class="font-semibold">${fmtUsd(amountUsd)}</span></div>
+    <div class="flex justify-between"><span class="text-ink2">Costo por unidad</span><span class="font-semibold">${fmtUsd(perUnit)}</span></div>`;
+    }
+
+    function debtsView() {
+      const today = todayISO();
+      const pending = state.sales.filter(s => s.status === 'pendiente')
+        .sort((a, b) => String(a.dueDate || '').localeCompare(String(b.dueDate || '')));
+      const paid = state.sales.filter(s => s.status === 'pagado' && s.type === 'credito')
+        .sort((a, b) => String(b.paidAt || '').localeCompare(String(a.paidAt || '')));
+
+      const totalPending = sum(pending, s => s.amountUsd);
+      const overdue = pending.filter(s => s.dueDate && daysBetween(today, s.dueDate) < 0);
+      const totalOverdue = sum(overdue, s => s.amountUsd);
+      const list = state.debtsFilter === 'pendiente' ? pending : paid;
+
+      const card = s => {
+        const isPaid = s.status === 'pagado';
+        const days = s.dueDate ? daysBetween(today, s.dueDate) : 0;
+        let badge;
+        if (isPaid) badge = `<span class="badge badge-ok">Pagada ${fmtDate(isoToLocalDate(s.paidAt))}</span>`;
+        else if (days < 0) badge = `<span class="badge badge-danger">Vencida hace ${Math.abs(days)}d</span>`;
+        else if (days === 0) badge = `<span class="badge badge-warn">Vence hoy</span>`;
+        else if (days <= 2) badge = `<span class="badge badge-warn">Faltan ${days}d</span>`;
+        else badge = `<span class="badge badge-mute">Faltan ${days}d</span>`;
+
+        return `
+    <div class="card p-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="font-medium text-sm truncate">${esc(s.customerName || 'Cliente')}</p>
+          <p class="text-[11px] text-ink2">${esc(s.customerPhone || 'Sin teléfono')} · ${esc(formatSaleSummary(s))}</p>
+          <p class="text-[11px] text-ink2 mt-0.5">Vendida ${fmtDate(s.date)} · Límite ${fmtDate(s.dueDate)}</p>
+        </div>
+        <div class="text-right shrink-0">
+          <p class="font-semibold">${fmtUsd(s.amountUsd)}</p>
+          <p class="text-[11px] text-ink2">${fmtBs(s.amountBs)}</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-line/60">
+        ${badge}
+        ${isPaid ? `
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] text-ink2">${methodLabel(s.paidMethod)}${s.paidReference ? ` · Ref ${esc(s.paidReference)}` : ''}</span>
+          <button data-action="sale-delete" data-id="${s.id}"
+            class="w-7 h-7 grid place-items-center rounded-lg text-ink2 hover:text-danger hover:bg-danger/10" title="Anular registro">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>` : `
+        <div class="flex items-center gap-1.5">
+          <a href="${waLink(s)}" target="_blank" rel="noopener" class="btn btn-wa text-xs px-3 py-1.5">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+          </a>
+          <button data-action="settle" data-id="${s.id}" class="btn btn-primary text-xs px-3 py-1.5">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> Liquidar
+          </button>
+          <button data-action="sale-delete" data-id="${s.id}"
+            class="w-8 h-8 grid place-items-center rounded-lg text-ink2 hover:text-danger hover:bg-danger/10" title="Anular crédito">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>`}
+      </div>
+    </div>`;
+      };
+
+      return `
+  <div class="space-y-5 fade-in">
+    <h1 class="text-xl font-semibold">Cuentas por cobrar</h1>
+
+    <div class="grid grid-cols-3 gap-3">
+      <div class="card p-3">
+        <p class="text-[11px] text-ink2 uppercase tracking-wide">Total</p>
+        <p class="text-base font-semibold">${fmtUsd(totalPending)}</p>
+      </div>
+      <div class="card p-3">
+        <p class="text-[11px] text-ink2 uppercase tracking-wide">Vencido</p>
+        <p class="text-base font-semibold text-danger">${fmtUsd(totalOverdue)}</p>
+      </div>
+      <div class="card p-3">
+        <p class="text-[11px] text-ink2 uppercase tracking-wide">Deudas</p>
+        <p class="text-base font-semibold">${pending.length}</p>
+      </div>
+    </div>
+
+    <div class="seg">
+      <button data-action="debts-filter" data-value="pendiente" class="${state.debtsFilter === 'pendiente' ? 'on' : ''}">Pendientes (${pending.length})</button>
+      <button data-action="debts-filter" data-value="pagado" class="${state.debtsFilter === 'pagado' ? 'on' : ''}">Liquidadas (${paid.length})</button>
+    </div>
+
+    ${list.length ? `<div class="space-y-3">${list.map(card).join('')}</div>` : `
+      <div class="card p-8 text-center">
+        <p class="text-sm text-ink2">${state.debtsFilter === 'pendiente' ? 'No hay deudas pendientes.' : 'Aún no hay créditos liquidados.'}</p>
+      </div>`}
+  </div>`;
+    }
+
+    function reportsView() {
+      const d = reportData();
+      const profitSub = d.profit < 0
+        ? 'inversión en curso · USD'
+        : d.totalCollected > 0
+          ? `estimado USD · ${Math.round((d.profit / d.totalCollected) * 100)}%`
+          : 'estimado USD';
+      const netRealBs = d.collectedRealBs - d.purchasesRealBs;
+      const netRealUsd = d.collectedRealUsd - d.purchasesRealUsd;
+
+      const kpi = (label, value, tone = '', sub = '') => `
+    <div class="card p-3">
+      <p class="text-[11px] text-ink2 uppercase tracking-wide mb-1">${label}</p>
+      <p class="text-base font-semibold ${tone}">${value}</p>
+      ${sub ? `<p class="text-[10px] text-ink2 mt-0.5">${sub}</p>` : ''}
+    </div>`;
+
+      const methodRow = (key, isBs) => {
+        const info = d.cashByMethod[key] || { count: 0, bs: 0, usd: 0 };
+        return `
+      <div class="flex items-center justify-between text-sm py-2 border-b border-line/50 last:border-0">
+        <div>
+          <p class="font-medium">${methodLabel(key)}</p>
+          <p class="text-[11px] text-ink2">${info.count} cobro(s)</p>
+        </div>
+        <div class="text-right">
+          <p class="font-semibold">${isBs ? fmtBs(info.bs) : fmtUsd(info.usd)}</p>
+          ${isBs ? `<p class="text-[11px] text-ink2">≈ ${fmtUsd(info.usd)}</p>` : ''}
+        </div>
+      </div>`;
+      };
+
+      return `
+  <div class="space-y-5 fade-in">
+    <div class="flex items-center justify-between gap-3">
+      <h1 class="text-xl font-semibold">Reportes</h1>
+    </div>
+
+    <div class="seg">
+      <button data-action="period" data-value="day"   class="${state.period === 'day' ? 'on' : ''}">Hoy</button>
+      <button data-action="period" data-value="week"  class="${state.period === 'week' ? 'on' : ''}">7 días</button>
+      <button data-action="period" data-value="month" class="${state.period === 'month' ? 'on' : ''}">30 días</button>
+    </div>
+
+    <p class="text-[11px] text-ink2 -mt-2">Periodo: ${fmtDate(d.range.start)} al ${fmtDate(d.range.end)}</p>
+
+    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      ${kpi('Ventas totales', fmtUsd(d.totalSales), '', `${d.salesIn.length} operaciones`)}
+      ${kpi('Ingresos cobrados', fmtUsd(d.totalCollected), 'text-primary', `${d.collected.length} pagos`)}
+      ${kpi('Por cobrar', fmtUsd(d.pendingTotal), 'text-warn', 'saldo actual')}
+      ${kpi('Compras', fmtUsd(d.totalPurchases), '', `${d.purchasesIn.length} lotes`)}
+      ${kpi('Ganancia neta est.', fmtUsd(d.profit), d.profit >= 0 ? 'text-primary' : 'text-danger', profitSub)}
+    </div>
+
+    <div class="card p-4 space-y-3">
+      <h2 class="text-sm font-semibold">Caja por moneda y método de pago</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-xl bg-bg border border-line p-3">
+          <p class="text-[11px] text-ink2 uppercase tracking-wide">Flujo en Bolívares</p>
+          <p class="text-base font-semibold mt-0.5 text-primary">${fmtBs(d.collectedRealBs)}</p>
+          <p class="text-[11px] text-ink2 mt-0.5">Compras Bs: ${fmtBs(d.purchasesRealBs)}</p>
+          <p class="text-[11px] font-medium ${netRealBs >= 0 ? 'text-ink' : 'text-danger'}">Neto Bs: ${fmtBs(netRealBs)}</p>
+        </div>
+        <div class="rounded-xl bg-bg border border-line p-3">
+          <p class="text-[11px] text-ink2 uppercase tracking-wide">Flujo en Dólares</p>
+          <p class="text-base font-semibold mt-0.5 text-primary">${fmtUsd(d.collectedRealUsd)}</p>
+          <p class="text-[11px] text-ink2 mt-0.5">Compras USD: ${fmtUsd(d.purchasesRealUsd)}</p>
+          <p class="text-[11px] font-medium ${netRealUsd >= 0 ? 'text-ink' : 'text-danger'}">Neto USD: ${fmtUsd(netRealUsd)}</p>
+        </div>
+      </div>
+      <div>
+        ${methodRow('pago_movil', true)}
+        ${methodRow('efectivo_bs', true)}
+        ${methodRow('efectivo_usd', false)}
+        ${methodRow('binance', false)}
+      </div>
+    </div>
+
+    <div class="card p-4">
+      <h2 class="text-sm font-semibold mb-3">${state.period === 'day' ? 'Ingresos vs. egresos por hora (hoy, USD)' : 'Ingresos vs. egresos por día (consolidado USD)'}</h2>
+      <div class="h-56"><canvas id="chart-flow"></canvas></div>
+    </div>
+
+    <div class="grid gap-4 lg:grid-cols-2">
+      <div class="card p-4">
+        <h2 class="text-sm font-semibold mb-3">Distribución por método de pago</h2>
+        <div class="h-56"><canvas id="chart-methods"></canvas></div>
+      </div>
+      <div class="card p-4">
+        <h2 class="text-sm font-semibold mb-3">Unidades vendidas por sabor</h2>
+        <div class="h-56"><canvas id="chart-flavors"></canvas></div>
+      </div>
+    </div>
+  </div>`;
+    }
+
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+      const d = reportData();
+      const ink2 = cssv('--c-ink2');
+      const line = cssv('--c-line', .7);
+      const primary = cssv('--c-primary');
+      const primary2 = cssv('--c-primary2');
+      const accent = cssv('--c-accent');
+      const danger = cssv('--c-danger');
+      const warn = cssv('--c-warn');
+
+      Chart.defaults.color = ink2;
+      Chart.defaults.font.family = 'Inter, sans-serif';
+      Chart.defaults.font.size = 11;
+
+      const gridOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle' } } },
+        scales: {
+          x: { grid: { color: line, drawBorder: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 } },
+          y: { grid: { color: line, drawBorder: false }, beginAtZero: true, ticks: { precision: 0 } }
+        }
+      };
+
+      const c1 = $('#chart-flow');
+      if (c1) {
+        charts.flow = new Chart(c1, {
+          type: 'bar',
+          data: {
+            labels: d.labels,
+            datasets: [
+              { label: 'Ingresos', data: d.incomeSeries, backgroundColor: primary, borderRadius: 4, maxBarThickness: 18 },
+              { label: 'Egresos', data: d.expenseSeries, backgroundColor: cssv('--c-ink2', .55), borderRadius: 4, maxBarThickness: 18 }
+            ]
+          },
+          options: gridOpts
+        });
+      }
+
+      const c2 = $('#chart-methods');
+      if (c2) {
+        const keys = Object.keys(d.methods);
+        charts.methods = new Chart(c2, {
+          type: 'doughnut',
+          data: {
+            labels: keys.length ? keys.map(methodLabel) : ['Sin datos'],
+            datasets: [{
+              data: keys.length ? keys.map(k => d.methods[k]) : [1],
+              backgroundColor: keys.length ? [primary, primary2, accent, warn, danger, '#8b5cf6'] : [cssv('--c-line')],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, cutout: '62%',
+            plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle' } } }
+          }
+        });
+      }
+
+      const c3 = $('#chart-flavors');
+      if (c3) {
+        const entries = Object.entries(d.byFlavor).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        charts.flavors = new Chart(c3, {
+          type: 'bar',
+          data: {
+            labels: entries.length ? entries.map(e => e[0]) : ['Sin datos'],
+            datasets: [{
+              label: 'Unidades',
+              data: entries.length ? entries.map(e => e[1]) : [0],
+              backgroundColor: primary2, borderRadius: 4, maxBarThickness: 16
+            }]
+          },
+          options: { ...gridOpts, indexAxis: 'y', plugins: { legend: { display: false } } }
+        });
+      }
+    }
+
+    function settingsView() {
+      const c = state.config;
+      const pm = c.pagoMovil || {};
+      return `
+  <div class="space-y-5 fade-in">
+    <h1 class="text-xl font-semibold">Ajustes</h1>
+
+    <form data-form="settings" class="space-y-4">
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="store" class="w-4 h-4 text-primary"></i> Negocio
+        </h2>
+        <div>
+          <label class="block text-xs font-medium text-ink2 mb-1.5">Nombre del negocio</label>
+          <input class="inp" name="businessName" value="${esc(c.businessName)}">
+        </div>
+      </div>
+
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="tag" class="w-4 h-4 text-primary"></i> Precios y tasa
+        </h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Precio unitario (Bs)</label>
+            <input class="inp" type="number" step="0.01" name="priceBs" value="${c.priceBs}" inputmode="decimal">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Precio unitario (USD)</label>
+            <input class="inp" type="number" step="0.01" name="priceUsd" value="${c.priceUsd}" inputmode="decimal">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Tasa de cambio (Bs/USD)</label>
+            <input class="inp" type="number" step="0.01" name="exchangeRate" value="${c.exchangeRate}" inputmode="decimal">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Umbral de stock bajo</label>
+            <input class="inp" type="number" step="1" name="lowStock" value="${c.lowStock ?? 5}" inputmode="numeric">
+          </div>
+        </div>
+        <p class="text-[11px] text-ink2">La tasa se usa para consolidar compras en bolívares dentro de los reportes. Los montos históricos no se alteran.</p>
+      </div>
+
+      <div class="card p-4 space-y-3">
+        <h2 class="text-sm font-semibold flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-4 h-4 text-primary"></i> Datos de Pago Móvil
+        </h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Cédula / RIF</label>
+            <input class="inp" name="pm_cedula" value="${esc(pm.cedula)}" placeholder="V-12345678">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Teléfono</label>
+            <input class="inp" name="pm_telefono" value="${esc(pm.telefono)}" placeholder="04141234567">
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-medium text-ink2 mb-1.5">Banco</label>
+            <input class="inp" name="pm_banco" value="${esc(pm.banco)}" placeholder="Ej: Banesco">
+          </div>
+        </div>
+        <p class="text-[11px] text-ink2">Estos datos se incluyen automáticamente en los mensajes de WhatsApp de cobranza.</p>
+      </div>
+
+      <button class="btn btn-primary w-full" type="submit">
+        <i data-lucide="save" class="w-4 h-4"></i> Guardar ajustes
+      </button>
+    </form>
+
+    <div class="card p-4 space-y-3">
+      <h2 class="text-sm font-semibold flex items-center gap-2">
+        <i data-lucide="database" class="w-4 h-4 text-primary"></i> Respaldo de datos
+      </h2>
+      <p class="text-[11px] text-ink2">Exporta un archivo JSON con toda la información del negocio (configuración, sabores, ventas y compras).</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button data-action="export" class="btn btn-ghost">
+          <i data-lucide="download" class="w-4 h-4"></i> Exportar
+        </button>
+        <button data-action="import-click" class="btn btn-ghost">
+          <i data-lucide="upload" class="w-4 h-4"></i> Importar
+        </button>
+      </div>
+      <input type="file" id="import-file" accept="application/json,.json" class="hidden">
+      <button data-action="clear-all" class="btn btn-danger w-full text-xs">
+        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Borrar todos los datos
+      </button>
+    </div>
+
+    ${LOCAL_MODE ? `
+    <div class="card p-4 border-warn/40">
+      <p class="text-xs text-warn font-medium mb-1">Modo local activo</p>
+      <p class="text-[11px] text-ink2 leading-relaxed">
+        Los datos se guardan únicamente en este navegador. Para activar la sincronización en la nube y el inicio de sesión,
+        coloca tu <code class="text-primary">firebaseConfig</code> al inicio del archivo <code class="text-primary">index.html</code>.
+      </p>
+    </div>` : `
+    <div class="card p-4">
+      <p class="text-[11px] text-ink2">Sesión iniciada como <span class="text-ink font-medium">${esc(state.user?.email || '')}</span></p>
+      <button data-action="logout" class="btn btn-ghost w-full mt-3 text-xs">
+        <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Cerrar sesión
+      </button>
+    </div>`}
+  </div>`;
+    }
+
+    function openModal(html) {
+      $('#modal-root').innerHTML = `
+  <div class="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4" data-action="modal-backdrop">
+    <div class="w-full sm:max-w-sm bg-surface border border-line rounded-t-2xl sm:rounded-2xl p-5 fade-in max-h-[90vh] overflow-y-auto">
+      ${html}
+    </div>
+  </div>`;
+      if (window.lucide) lucide.createIcons();
+      togglePaymentBlocks();
+    }
+    function closeModal() { $('#modal-root').innerHTML = ''; }
+
+    function flavorModal(flavor) {
+      const isEdit = !!flavor;
+      openModal(`
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-semibold">${isEdit ? 'Editar sabor' : 'Nuevo sabor'}</h3>
+      <button data-action="close-modal" class="text-ink2 hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <form data-form="${isEdit ? 'flavor-edit' : 'flavor-new'}" ${isEdit ? `data-id="${flavor.id}"` : ''} class="space-y-3">
+      <div>
+        <label class="block text-xs font-medium text-ink2 mb-1.5">Nombre del sabor</label>
+        <input class="inp" name="name" value="${isEdit ? esc(flavor.name) : ''}" placeholder="Ej: Fresa" required autofocus>
+      </div>
+      ${isEdit ? `
+        <div>
+          <label class="block text-xs font-medium text-ink2 mb-1.5">Unidades disponibles</label>
+          <input class="inp" type="number" name="units" min="0" step="1" value="${flavor.units}" inputmode="numeric">
+        </div>` : ''}
+      <button class="btn btn-primary w-full" type="submit">
+        <i data-lucide="check" class="w-4 h-4"></i> ${isEdit ? 'Guardar cambios' : 'Crear sabor'}
+      </button>
+      ${isEdit ? `
+        <button type="button" data-action="flavor-delete" data-id="${flavor.id}" class="btn btn-danger w-full text-xs">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Eliminar sabor
+        </button>` : ''}
+    </form>`);
+    }
+
+    function settleModal(id) {
+      const s = state.sales.find(x => x.id === id);
+      if (!s) return;
+      openModal(`
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="font-semibold">Liquidar deuda</h3>
+      <button data-action="close-modal" class="text-ink2 hover:text-ink"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="rounded-xl bg-primary/8 border border-primary/25 p-3 mb-4">
+      <p class="text-sm font-medium">${esc(s.customerName || 'Cliente')}</p>
+      <p class="text-[11px] text-ink2">${esc(formatSaleSummary(s))} · ${fmtDate(s.date)}</p>
+      <p class="text-lg font-semibold mt-1">${fmtBs(s.amountBs)} <span class="text-xs text-ink2">≈ ${fmtUsd(s.amountUsd)}</span></p>
+    </div>
+    <form data-form="settle" data-id="${s.id}" class="space-y-3">
+      <div>
+        <label class="block text-xs font-medium text-ink2 mb-1.5">Método de pago recibido</label>
+        <select class="inp" name="method" id="settle-method">
+          <option value="pago_movil">Pago Móvil</option>
+          <option value="efectivo_bs">Efectivo en bolívares</option>
+          <option value="efectivo_usd">Efectivo en dólares</option>
+          <option value="binance">Binance</option>
+        </select>
+      </div>
+      <div id="settle-paste-wrap">
+        <label class="block text-xs font-medium text-ink2 mb-1.5">Pegado rápido de comprobante</label>
+        <textarea class="inp" id="settle-paste" data-expected-bs="${s.amountBs}" rows="2" placeholder="Pega aquí la notificación bancaria..."></textarea>
+        <div id="settle-parse-info" class="mt-1.5 min-h-[1.25rem]"></div>
+      </div>
+      <div id="settle-ref-wrap">
+        <label class="block text-xs font-medium text-ink2 mb-1.5">Referencia</label>
+        <input class="inp" type="text" name="reference" id="settle-ref" placeholder="N° de referencia (opcional)">
+      </div>
+      <button class="btn btn-primary w-full" type="submit">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i> Confirmar cobro
+      </button>
+    </form>`);
+    }
+
+    function navigate(route) {
+      state.route = route;
+      location.hash = '#/' + route;
+      window.scrollTo({ top: 0 });
+      render();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#122620' : '#EEF2EC');
+      localStorage.setItem(THEME_KEY, theme);
+    }
+
+    document.addEventListener('click', async e => {
+      const el = e.target.closest('[data-action]');
+      if (!el) return;
+      const action = el.dataset.action;
+      const id = el.dataset.id;
+
+      if (action === 'modal-backdrop' && e.target === el) { closeModal(); return; }
+
+      try {
+        switch (action) {
+          case 'nav':
+            navigate(el.dataset.route);
+            break;
+
+          case 'theme':
+            applyTheme(isDark() ? 'light' : 'dark');
+            render();
+            break;
+
+          case 'logout':
+            if (LOCAL_MODE) return;
+            stopListeners(); resetState();
+            await FB.m.signOut(FB.auth);
+            break;
+
+          case 'sale-type':
+            state.saleType = el.dataset.value;
+            render();
+            break;
+
+          case 'sale-clear':
+            if (!formHasData()) {
+              toast('El formulario ya está vacío');
+              break;
+            }
+            state.saleRows = [];
+            state.saleDraft = DEFAULT_SALE_DRAFT();
+            touchDraft();
+            render();
+            toast('Formulario limpiado');
+            break;
+
+          case 'pick-customer': {
+            const nameEl = $('#sale-customer-name');
+            const phoneEl = $('#sale-customer-phone');
+            const hintEl = $('#sale-customer-hint');
+            state.saleDraft.customerName = el.dataset.name || '';
+            state.saleDraft.customerPhone = el.dataset.phone || '';
+            state.saleDraft.phoneAutofilled = !!el.dataset.phone;
+            touchDraft();
+            if (nameEl) nameEl.value = state.saleDraft.customerName;
+            if (phoneEl) phoneEl.value = state.saleDraft.customerPhone;
+            if (hintEl) {
+              hintEl.textContent = el.dataset.phone ? 'Teléfono completado desde el historial de clientes.' : '';
+            }
+            break;
+          }
+
+          case 'sale-row-add': {
+            const avail = state.flavors.filter(f => f.units > 0);
+            if (!avail.length) return;
+            const used = new Set(state.saleRows.map(r => r.flavorId));
+            const pick = avail.find(f => !used.has(f.id)) || avail[0];
+            state.saleRows.push({ flavorId: pick.id, qty: 1 });
+            touchDraft();
+            const cont = $('#sale-rows-container');
+            if (cont) {
+              cont.innerHTML = renderSaleRowsHTML();
+              if (window.lucide) lucide.createIcons();
+            }
+            updateSaleTotal();
+            break;
+          }
+
+          case 'sale-row-remove': {
+            const idx = parseInt(el.dataset.index, 10);
+            if (!isNaN(idx) && state.saleRows.length > 1) {
+              state.saleRows.splice(idx, 1);
+              touchDraft();
+              const cont = $('#sale-rows-container');
+              if (cont) {
+                cont.innerHTML = renderSaleRowsHTML();
+                if (window.lucide) lucide.createIcons();
+              }
+              updateSaleTotal();
+            }
+            break;
+          }
+
+          case 'sale-duplicate': {
+            const s = state.sales.find(x => x.id === id);
+            if (!s) return;
+            const avail = state.flavors.filter(f => f.units > 0);
+            if (!avail.length) {
+              toast('No hay inventario disponible para repetir esta venta', 'warn');
+              return;
+            }
+            if (formHasData() && !confirm('El formulario tiene datos sin guardar. ¿Reemplazarlos con el pedido seleccionado?')) return;
+
+            const items = getSaleItems(s);
+            const nextRows = [];
+            const skipped = [];
+            const capped = [];
+            for (const it of items) {
+              const f = state.flavors.find(x => x.id === it.flavorId)
+                || state.flavors.find(x => x.name.toLowerCase() === String(it.flavorName || '').toLowerCase());
+              if (f && f.units > 0) {
+                const original = Math.max(1, parseInt(it.qty, 10) || 1);
+                const final = Math.min(original, f.units);
+                nextRows.push({ flavorId: f.id, qty: final });
+                if (final < original) {
+                  capped.push(`${f.name} (${final}/${original})`);
+                }
+              } else {
+                skipped.push(it.flavorName || 'Sabor');
+              }
+            }
+            state.saleType = s.type === 'credito' ? 'credito' : 'contado';
+            state.saleRows = nextRows.length ? nextRows : [{ flavorId: avail[0].id, qty: 1 }];
+            state.saleDraft = {
+              customerName: s.customerName || '',
+              customerPhone: s.customerPhone || '',
+              phoneAutofilled: !!s.customerPhone,
+              method: s.paymentMethod || s.paidMethod || 'pago_movil',
+              reference: '',
+              pasteText: '',
+              dueDate: '',
+            };
+            touchDraft();
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const msgs = [];
+            if (skipped.length) msgs.push(`sin stock: ${skipped.join(', ')}`);
+            if (capped.length) msgs.push(`ajustado: ${capped.join(', ')}`);
+            if (msgs.length) {
+              toast(`Pedido cargado · ${msgs.join(' · ')}`, 'warn');
+            } else {
+              toast('Pedido precargado. Revisa y confirma.');
+            }
+            break;
+          }
+
+          case 'sale-delete': {
+            const s = state.sales.find(x => x.id === id);
+            if (!s) return;
+            if (!confirm(`¿Anular la venta de ${formatSaleSummary(s)} (${s.customerName || 'Cliente'})?\n\nLas unidades serán devueltas automáticamente al inventario.`)) return;
+            await API.deleteSale(id);
+            toast('Venta anulada e inventario restituido');
+            break;
+          }
+
+          case 'purchase-delete': {
+            const p = state.purchases.find(x => x.id === id);
+            if (!p) return;
+            if (!confirm(`¿Anular la compra del ${fmtDate(p.date)} por ${fmtUsd(p.amountUsd)}?\n\nLas unidades de este lote se descontarán del inventario.`)) return;
+            await API.deletePurchase(id);
+            toast('Compra anulada e inventario ajustado');
+            break;
+          }
+
+          case 'debts-filter':
+            state.debtsFilter = el.dataset.value;
+            render();
+            break;
+
+          case 'period':
+            state.period = el.dataset.value;
+            render();
+            break;
+
+          case 'flavor-new':
+            flavorModal(null);
+            break;
+
+          case 'flavor-edit': {
+            const f = state.flavors.find(x => x.id === id);
+            if (f) flavorModal(f);
+            break;
+          }
+
+          case 'flavor-delete': {
+            const f = state.flavors.find(x => x.id === id);
+            if (!f) return;
+            if (!confirm(`¿Eliminar el sabor "${f.name}"? El historial de ventas se conservará.`)) return;
+            await API.deleteFlavor(id);
+            closeModal();
+            toast('Sabor eliminado');
+            break;
+          }
+
+          case 'settle':
+            settleModal(id);
+            break;
+
+          case 'close-modal':
+            closeModal();
+            break;
+
+          case 'export':
+            exportJSON();
+            break;
+
+          case 'import-click':
+            $('#import-file')?.click();
+            break;
+
+          case 'clear-all': {
+            if (!confirm('Se borrarán TODOS los sabores, ventas y compras. Esta acción no se puede deshacer.\n\n¿Continuar?')) return;
+            if (!confirm('Última confirmación: ¿borrar todos los datos?')) return;
+            await API.clearAll();
+            toast('Datos eliminados');
+            break;
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        toast(err.message || 'Ocurrió un error', 'error');
+      }
+    });
+
+    document.addEventListener('input', e => {
+      const t = e.target;
+
+      if (t.id === 'sale-customer-name') {
+        state.saleDraft.customerName = t.value;
+        touchDraft();
+        syncCustomerPhone(t.value);
+        return;
+      }
+
+      if (t.id === 'sale-customer-phone') {
+        state.saleDraft.customerPhone = t.value;
+        state.saleDraft.phoneAutofilled = false;
+        touchDraft();
+        const hintEl = $('#sale-customer-hint');
+        if (hintEl) hintEl.textContent = '';
+        return;
+      }
+
+      if (t.id === 'sale-reference') {
+        state.saleDraft.reference = t.value;
+        touchDraft();
+        return;
+      }
+
+      if (t.hasAttribute('data-sale-row-qty')) {
+        const idx = parseInt(t.dataset.saleRowQty, 10);
+        if (state.saleRows[idx]) {
+          state.saleRows[idx].qty = parseInt(t.value, 10) || 0;
+          touchDraft();
+          updateSaleTotal();
+        }
+        return;
+      }
+
+      if (t.id === 'sale-paste') {
+        state.saleDraft.pasteText = t.value;
+        touchDraft();
+        const { amount, ref } = parsePagoMovil(t.value);
+        const info = $('#sale-parse-info');
+        const refInput = $('#sale-reference');
+        if (ref && refInput) {
+          refInput.value = ref;
+          state.saleDraft.reference = ref;
+        }
+        if (info) {
+          const expectedBs = getSaleTotals().bs;
+          info.innerHTML = renderParseBadge(amount, expectedBs);
+        }
+        return;
+      }
+
+      if (t.id === 'settle-paste') {
+        const { amount, ref } = parsePagoMovil(t.value);
+        const info = $('#settle-parse-info');
+        const refInput = $('#settle-ref');
+        if (ref && refInput) refInput.value = ref;
+        if (info) {
+          const expectedBs = parseFloat(t.dataset.expectedBs) || 0;
+          info.innerHTML = renderParseBadge(amount, expectedBs);
+        }
+        return;
+      }
+
+      if (t.id === 'purchase-amount' || t.id === 'purchase-currency' || t.id === 'new-flavor-qty' || t.id === 'new-flavor-name' || t.hasAttribute('data-dist')) {
+        updateDistSummary();
+      }
+    });
+
+    document.addEventListener('change', async e => {
+      const t = e.target;
+
+      /* Defensivo: algunos navegadores móviles disparan change y no input al elegir desde datalist */
+      if (t.id === 'sale-customer-name') {
+        state.saleDraft.customerName = t.value;
+        touchDraft();
+        syncCustomerPhone(t.value);
+        return;
+      }
+
+      if (t.name === 'dueDate' && t.closest('form[data-form="sale"]')) {
+        state.saleDraft.dueDate = t.value;
+        touchDraft();
+        return;
+      }
+
+      if (t.hasAttribute('data-sale-row-flavor')) {
+        const idx = parseInt(t.dataset.saleRowFlavor, 10);
+        if (state.saleRows[idx]) {
+          state.saleRows[idx].flavorId = t.value;
+          touchDraft();
+          updateSaleTotal();
+        }
+        return;
+      }
+
+      if (t.id === 'sale-method') {
+        state.saleDraft.method = t.value;
+        touchDraft();
+        togglePaymentBlocks();
+        return;
+      }
+
+      if (t.id === 'settle-method') {
+        togglePaymentBlocks();
+        return;
+      }
+
+      if (t.id === 'import-file' && t.files && t.files[0]) {
+        try {
+          const text = await t.files[0].text();
+          const data = JSON.parse(text);
+          if (!data || !data.config || !Array.isArray(data.flavors)) throw new Error('El archivo no tiene el formato esperado');
+          if (!confirm('Esto reemplazará TODOS los datos actuales por los del respaldo. ¿Continuar?')) { t.value = ''; return; }
+          await API.importAll(data);
+          toast('Respaldo importado correctamente');
+        } catch (err) {
+          console.error(err);
+          toast(err.message || 'Archivo inválido', 'error');
+        }
+        t.value = '';
+      }
+    });
+
+    document.addEventListener('submit', async e => {
+      const form = e.target.closest('form[data-form]');
+      if (!form) return;
+      e.preventDefault();
+      if (form.dataset.submitting === '1') return;
+      const kind = form.dataset.form;
+      form.dataset.submitting = '1';
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        if (kind === 'login') {
+          const fd = new FormData(form);
+          const err = $('#login-error');
+          err.textContent = '';
+          try {
+            await FB.m.signInWithEmailAndPassword(FB.auth, fd.get('email'), fd.get('password'));
+          } catch (ex) {
+            const map = {
+              'auth/invalid-credential': 'Correo o contraseña incorrectos.',
+              'auth/user-not-found': 'Usuario no encontrado.',
+              'auth/wrong-password': 'Contraseña incorrecta.',
+              'auth/invalid-email': 'Correo inválido.',
+              'auth/too-many-requests': 'Demasiados intentos. Intenta más tarde.'
+            };
+            err.textContent = map[ex.code] || 'No se pudo iniciar sesión.';
+          }
+          return;
+        }
+
+        if (kind === 'sale') {
+          const fd = new FormData(form);
+          const { totalQty, bs, usd, stockError } = getSaleTotals();
+          if (stockError) throw new Error(stockError);
+          if (totalQty < 1) throw new Error('Indica al menos una unidad');
+
+          const merged = new Map();
+          for (const row of state.saleRows) {
+            const f = state.flavors.find(x => x.id === row.flavorId);
+            if (!f) continue;
+            const q = parseInt(row.qty, 10) || 0;
+            if (q < 1) continue;
+            const prev = merged.get(f.id);
+            if (prev) prev.qty += q;
+            else merged.set(f.id, { flavorId: f.id, flavorName: f.name, qty: q });
+          }
+          const items = [...merged.values()];
+          if (!items.length) throw new Error('Selecciona al menos un sabor');
+
+          const cfg = state.config;
+          const type = state.saleType;
+          const isCredit = type === 'credito';
+          const method = isCredit ? null : fd.get('method');
+          const reference = isCredit ? '' : String(fd.get('reference') || '').trim();
+
+          const sale = {
+            id: uid(),
+            createdAt: nowISO(),
+            date: todayISO(),
+            type,
+            customerName: String(fd.get('customerName') || '').trim(),
+            customerPhone: String(fd.get('customerPhone') || '').trim(),
+            items,
+            flavorId: items[0].flavorId,
+            flavorName: items.length === 1 ? items[0].flavorName : items.map(i => `${i.qty}x ${i.flavorName}`).join(', '),
+            qty: totalQty,
+            priceBs: Number(cfg.priceBs),
+            priceUsd: Number(cfg.priceUsd),
+            exchangeRate: Number(cfg.exchangeRate),
+            amountBs: bs,
+            amountUsd: usd,
+            paymentMethod: method,
+            reference,
+            status: isCredit ? 'pendiente' : 'pagado',
+            dueDate: isCredit ? fd.get('dueDate') : null,
+            paidAt: isCredit ? null : nowISO(),
+            paidMethod: isCredit ? null : method
+          };
+
+          await API.addSale(sale);
+          toast(isCredit ? 'Crédito registrado' : 'Venta registrada');
+          return;
+        }
+
+        if (kind === 'settle') {
+          const fd = new FormData(form);
+          await API.settleSale(form.dataset.id, {
+            method: fd.get('method'),
+            reference: String(fd.get('reference') || '').trim()
+          });
+          closeModal();
+          toast('Cobro registrado correctamente');
+          return;
+        }
+
+        if (kind === 'flavor-new') {
+          const fd = new FormData(form);
+          await API.addFlavor(fd.get('name'));
+          closeModal();
+          toast('Sabor creado');
+          return;
+        }
+
+        if (kind === 'flavor-edit') {
+          const fd = new FormData(form);
+          const name = String(fd.get('name') || '').trim();
+          if (!name) throw new Error('Escribe un nombre');
+          const dup = state.flavors.some(f => f.id !== form.dataset.id && f.name.toLowerCase() === name.toLowerCase());
+          if (dup) throw new Error('Ya existe otro sabor con ese nombre');
+          const units = Math.max(0, parseInt(fd.get('units'), 10) || 0);
+          await API.updateFlavor(form.dataset.id, { name, units });
+          closeModal();
+          toast('Sabor actualizado');
+          return;
+        }
+
+        if (kind === 'purchase') {
+          const fd = new FormData(form);
+          const cfg = state.config;
+          const currency = fd.get('currency');
+          const amount = parseFloat(fd.get('amount'));
+          if (!amount || amount <= 0) throw new Error('Indica el monto pagado');
+
+          const details = [];
+          $$('[data-dist]').forEach(inp => {
+            const q = parseInt(inp.value || '0', 10) || 0;
+            if (q > 0) details.push({ flavorId: inp.dataset.dist, flavorName: inp.dataset.distName, qty: q });
+          });
+
+          const newFlavor = {
+            name: String($('#new-flavor-name')?.value || '').trim(),
+            qty: parseInt($('#new-flavor-qty')?.value || '0', 10) || 0
+          };
+
+          if (newFlavor.name && newFlavor.qty <= 0) {
+            throw new Error('Indica la cantidad recibida para el sabor nuevo');
+          }
+          if (!newFlavor.name && newFlavor.qty > 0) {
+            throw new Error('Indica el nombre del sabor nuevo');
+          }
+
+          if (!details.length && !(newFlavor.name && newFlavor.qty > 0))
+            throw new Error('Asigna al menos una unidad a algún sabor');
+
+          const rate = Number(cfg.exchangeRate) || 1;
+          const amountUsd = currency === 'USD' ? amount : amount / rate;
+          const amountBs = currency === 'Bs' ? amount : amount * rate;
+
+          const purchase = {
+            id: uid(),
+            createdAt: nowISO(),
+            date: fd.get('date') || todayISO(),
+            amount,
+            currency,
+            exchangeRate: rate,
+            amountUsd,
+            amountBs,
+            note: String(fd.get('note') || '').trim(),
+            details
+          };
+
+          await API.addPurchase(purchase, newFlavor);
+          toast('Compra registrada y stock actualizado');
+          return;
+        }
+
+        if (kind === 'settings') {
+          const fd = new FormData(form);
+          await API.saveConfig({
+            businessName: String(fd.get('businessName') || '').trim() || DEFAULT_CONFIG.businessName,
+            priceBs: Math.max(0, parseFloat(fd.get('priceBs')) || 0),
+            priceUsd: Math.max(0, parseFloat(fd.get('priceUsd')) || 0),
+            exchangeRate: Math.max(0.0001, parseFloat(fd.get('exchangeRate')) || 1),
+            lowStock: Math.max(0, parseInt(fd.get('lowStock'), 10) || 0),
+            pagoMovil: {
+              cedula: String(fd.get('pm_cedula') || '').trim(),
+              banco: String(fd.get('pm_banco') || '').trim(),
+              telefono: String(fd.get('pm_telefono') || '').trim()
+            }
+          });
+          toast('Ajustes guardados');
+          return;
+        }
+      } catch (err) {
+        console.error(err);
+        toast(err.message || 'Ocurrió un error', 'error');
+      } finally {
+        delete form.dataset.submitting;
+        if (submitBtn && submitBtn.isConnected) {
+          submitBtn.disabled = false;
+          if (kind === 'sale') updateSaleTotal();
+        }
+      }
+    });
+
+    function exportJSON() {
+      const data = {
+        app: 'gestion-yogures',
+        version: 1,
+        exportedAt: nowISO(),
+        config: state.config,
+        flavors: state.flavors,
+        sales: state.sales,
+        purchases: state.purchases
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `respaldo-yogures-${todayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast('Respaldo descargado');
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+
+    const initialRoute = (location.hash || '').replace('#/', '') || 'inicio';
+    state.route = NAV.some(n => n.r === initialRoute) ? initialRoute : 'inicio';
+
+    window.addEventListener('hashchange', () => {
+      const r = (location.hash || '').replace('#/', '') || 'inicio';
+      if (NAV.some(n => n.r === r) && r !== state.route) {
+        state.route = r;
+        render();
+      }
+    });
+
+    if (LOCAL_MODE) {
+      state.authReady = true;
+      state.user = { email: 'modo-local' };
+      loadLocal();
+      render();
+    } else {
+      await initFirebase();
+    }
+
+    window.__yogures = { state, API, parsePagoMovil, normalizeNum, formHasData };
+  </script>
+</body>
+
+</html>
